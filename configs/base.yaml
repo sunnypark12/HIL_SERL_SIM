@@ -1,0 +1,55 @@
+# shared by every arm. arm configs only override what differs (mostly `trigger`).
+task: pick_cube
+# task difficulty frozen after day-1 pilots (plan.md): gym_hil default spawn + 20 demos was too easy for arm A
+spawn_bounds: [[0.25, -0.25], [0.55, 0.25]]               # widened from gym_hil default [[0.3,-0.15],[0.5,0.15]]
+ee_step: 0.025
+ee_start_bounds: [[0.30, -0.20, 0.08], [0.55, 0.20, 0.20]] # random arm start each episode (paper does this)
+
+demos:
+  n: 5
+  noise: 0.1
+  seed: 0          # one shared demo set for all arms and seeds. generated in memory by train.py, copy saved per run
+  path: data/demos_pick_n5_s0.npz   # only used by `python -m src.collect_demos` for inspection
+
+expert_noise: 0.1
+
+agent:
+  hidden: 256
+  n_critics: 10
+  n_target_subset: 2
+  gamma: 0.97
+  lr: 3.0e-4
+  tau: 0.005
+  batch: 256
+  utd: 4
+  init_temp: 0.1
+  backup_entropy: false   # keeps Q in [0,1] = discounted success prob (needed for the mean-Q signal)
+
+pretrain_updates: 2000     # offline updates on demos before any env step, same for every arm
+total_env_steps: 30000
+buffer_capacity: 100000
+
+eval:
+  every: 2500
+  n_eps: 50
+  final_n_eps: 100
+  positions_seed: 10000
+
+takeover:
+  max_len: 15
+  cooldown: 5
+  max_per_ep: 2
+
+trigger:
+  type: none
+
+signals:
+  eq4_samples: 32
+  eq4_noise: 0.2
+
+log:
+  steps_flush_every: 50    # episodes per per-step npz chunk
+  print_every: 20          # episodes
+
+device: auto
+out_root: results

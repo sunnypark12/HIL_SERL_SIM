@@ -1,0 +1,19 @@
+# python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# run outputs (keep final summaries by force-adding them)
+results/
+logs/
+wandb/
+*.npz
+
+# generated data (demos are regenerated per machine: python -m src.collect_demos)
+data/
+
+# reference docs and local tooling stay out of git
+docs/
+.claude/
+.DS_Store

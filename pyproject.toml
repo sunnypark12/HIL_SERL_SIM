@@ -1,0 +1,19 @@
+[project]
+name = "hil-serl-sim"
+version = "0.1.0"
+description = "HIL-SERL in MuJoCo sim with a scripted human and an uncertainty-triggered help variant"
+readme = "README.md"
+requires-python = "==3.10.*"
+dependencies = [
+    "gym-hil==0.1.14",   # checked against this version's source, see plan.md env section
+    "mujoco>=3.1,<3.9",
+    "gymnasium>=0.29.1,<2.0",
+    "torch>=2.4",        # linux x86_64 wheels on PyPI ship CUDA; macOS gets CPU/MPS
+    "numpy>=1.26,<2.3",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+]
+
+[tool.uv]
+package = false

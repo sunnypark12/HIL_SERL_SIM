@@ -1,0 +1,4 @@
+base: base.yaml
+arm: A
+trigger:
+  type: none

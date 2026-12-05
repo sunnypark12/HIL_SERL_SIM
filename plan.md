@@ -1,0 +1,393 @@
+# hil-serl sim project plan
+
+3 full days. PACE ICE for compute. We write and review all the code ourselves, this file is just the plan.
+
+## tl;dr
+
+Reproduce a small HIL-SERL (RLPD + demos + human interventions) in MuJoCo sim with a scripted "human".
+Then change one thing: instead of a human watching every episode and deciding when to step in,
+the robot asks for help when its critic ensemble disagrees.
+
+Question: can the robot ask for help only when it's unsure, and still match HIL-SERL with less human effort?
+
+- H1: not worse, but cheaper. uncertainty-triggered help (C) is non-inferior to HIL-SERL (B) on final success, while using fewer intervention steps and far fewer supervised steps
+- H2: timing within the episode matters. with the same per-episode takeover counts, uncertainty-timed help (C) beats random-timed help (R)
+- H3: (paper's claim) RL on corrections beats HG-DAgger on the same data
+
+If H1/H2 fail that's fine, we just need to explain why (see analysis section, fig 5).
+
+## what we keep vs change from the paper
+
+| | paper | us | why |
+|---|---|---|---|
+| robot | real franka | franka panda in mujoco (gym_hil) | no hardware |
+| human | spacemouse operator | scripted expert + noise | reproducible, can count effort, can run seeds |
+| obs | images + proprio, resnet-10 | state vector (21-d) | compute / 3 days |
+| proprio frame | ego-centric (relative to episode's start ee pose) | absolute (gym_hil default) | simpler, note as limitation |
+| reward | learned success classifier | env sparse reward | isolates the intervention variable |
+| algo | RLPD, async actor/learner | RLPD, single synchronous process | core thing we keep, sync is simpler |
+| gripper | separate DQN grasp critic | continuous output snapped to open/stay/close | close to discrete without a 2nd critic, note as limitation |
+| demos | 20-30 | 5 | 20 made the sim task too easy for arm A (day-1 pilots) |
+| start state | random ee start pose, small object randomisation | random arm start + wider cube spawn | same idea, sized so A lands at ~60% |
+| seeds | 1 run per task | 5 seeds per arm | fixes the critique from our presentation |
+
+## env
+
+`gym_hil` (huggingface, same one lerobot uses for hil-serl in sim). `pip install gym-hil` (checked against 0.1.14 source)
+
+main task: `gym_hil/PandaPickCubeBase-v0`
+- gym_hil's default is `random_block_position=False` = cube always at (0.5, 0). we keep it off and place the cube ourselves from a seeded rng
+- **frozen task (day-1 pilots, `configs/base.yaml`)**: cube spawn x in [0.25, 0.55], y in [-0.25, 0.25] (gym_hil default: [0.3, 0.5] x [-0.15, 0.15]);
+  random arm start each episode, x [0.30, 0.55], y [-0.20, 0.20], z [0.08, 0.20]; 5 demos
+- success = cube lifted > 0.1 m above its start height. sparse reward 1/0 (`_is_success` is ignored in sparse mode)
+- 100 step time limit, control_dt 0.1 (10 Hz, same as paper)
+- terminates on success or cube leaving bounds (sampling bounds +- 0.05 m). time limit = truncation, not termination
+- obs (state mode, `image_obs=False`): `agent_pos` 18-d (qpos 7, qvel 7, gripper 1, tcp pos 3) + `environment_state` 3-d cube pos
+  - note: the gripper obs is the gripper *command*, not the real finger width
+- raw action is 7-d. wrap with `EEActionWrapper(ee_action_step_size={"x":..,"y":..,"z":..}, use_gripper=True)` -> 4-d (dx, dy, dz in [-1,1], gripper in [0,2])
+- step size for ee wrapper: 0.025 m. checked: expert solves in ~23 steps from reset (2026-12-04)
+- arm motion: the action moves a mocap target; the tcp trails it by ~1 step. mocap is clipped to cartesian bounds (z >= 0)
+
+gripper semantics (from source): the gripper action is a *change*, not a target. `ctrl = clip(ctrl + (a - 1), 0, 1)`, so a = 1 means stay.
+checked in sim: a = 2 closes (command 255, fingers close in ~3 steps), a = 0 opens. gym_hil's teleop wrapper labels these backwards, ignore it.
+raw gripper obs is 0 or 255; `env.py` rescales it to 0/1.
+we snap it 3-way before it reaches the env, for policy and expert alike:
+- a < 0.5 -> 0 (open), 0.5 <= a <= 1.5 -> 1 (stay), a > 1.5 -> 2 (close)
+- done in our own wrapper so every code path goes through it
+
+backup / harder task: `gym_hil/PandaArrangeBoxesBase-v0` (place blocks on targets, multi-stage)
+
+gotchas
+- env builds a mujoco Renderer in `__init__` even in state mode (`mujoco_gym_env.py` line 172). headless needs `MUJOCO_GL=egl` on the gpu node. test this first thing on PACE
+- cube spawn uses the *global* `np.random.uniform`, not the env's seeded rng. `env.reset(seed=k)` does NOT fix the cube. see eval protocol for how we handle it
+- don't use the `Gamepad`/`Keyboard` env ids for experiments, those wrap input devices. use `Base` and add our own wrappers
+- buffer must store `terminated` and `truncated` separately. bootstrap on truncation (time limit), not on termination
+
+risk: pick cube might be too easy. if arm A (no interventions) hits ~100% fast, every arm ties and the comparison means nothing.
+
+difficulty target, decided before the pilot: at 30k env steps, arm A mean success between 20% and 70%.
+if too easy, change in this order:
+1. widen the spawn range
+2. switch to arrange boxes
+3. fewer demos (20 -> 5). last because it moves furthest from the paper's 20
+
+## data
+
+nothing downloaded, everything comes from the sim.
+
+- demo buffer: 5 episodes from scripted expert (with noise), 126 transitions. `train.py` regenerates them from the config inside each job (seeded) and saves a copy as `demos.npz` in the run dir
+- online buffer: policy rollouts + intervention segments, up to 30k env steps per run (raise to 50k if not converged)
+- intervention transitions go in BOTH buffers (same as paper). policy transitions only go in the online buffer
+- buffers store the **executed** action: the snapped gripper value (0/1/2) for policy and expert alike, not the raw policy output
+- every transition logged with `is_intervention` flag, `terminated`, `truncated`
+
+## scripted expert ("simulated human")
+
+4 phases, uses true cube pos from `environment_state`:
+1. move above cube (xy align, z = cube + 0.08)
+2. descend to grasp height
+3. close gripper, wait a couple steps
+4. lift
+
+- phase is worked out from the current state every step (cube height, gripper command, tcp-cube distance), NOT a fixed time sequence.
+  it has to take over mid-episode from any state: cube nudged, gripper half closed, cube half lifted, cube near the edge
+- gaussian noise on xyz actions, sigma = 0.1 default (so it's not perfect, like a person). gripper goes through the same 3-way snap
+- acceptance tests before we use it for anything (`scripts/test_expert.py`, both pass at sigma 0.1: 100% / 100%, ~23 steps from reset):
+  - >= 95% success on 100 eps from reset
+  - >= 90% success when taking over from states an early / random policy reaches (roll out random policy k steps, then hand to expert)
+- same expert object for every arm. the only thing that changes between arms is WHEN it takes over
+
+## model: RLPD (pytorch, state-based)
+
+- actor: mlp 256x256, tanh-gaussian, SAC w/ auto entropy (target entropy = -act_dim)
+- critics: ensemble of 10 Q nets, mlp 256x256 with layernorm. target uses min over random subset of 2 (RLPD default)
+  - implement the 10 critics as one batched layer (einsum / vmap), not a python loop
+- batch 256, half from demo buffer half from online buffer
+- gamma 0.97, adam, lr 3e-4, tau 0.005
+- UTD (grad updates per env step): start at 4, try 8 if learning is slow and we have time
+- offline pretraining on the demo buffer for a fixed number of updates before any env interaction, **same for every arm**.
+  this gives C a non-random critic to calibrate on and keeps arms comparable. no random-action warmup after that
+- gripper caveat: the critic only ever sees gripper values 0/1/2 in the buffer, but the actor loss queries it at continuous gripper values.
+  it should interpolate between them (layernorm mlp), but watch it in the pilot: if the gripper never learns to close, fall back to a small DQN grasp critic like the paper
+- `backup_entropy: false`: no entropy bonus in the critic target. with it on, Q climbed past 1 in the dry run (soft-Q).
+  off keeps Q in [0, 1] = discounted success probability, which the "low mean Q" signal in fig 5 needs. actor keeps its entropy term
+- no observation normalisation (inputs are already O(1); critic has layernorm). revisit only if learning is unstable
+- one shared demo set (seed 0) for all arms and seeds. demos are regenerated per machine (`data/` is gitignored)
+
+the 10-critic ensemble is the whole reason the modification is cheap: we already have it, the uncertainty signal is free.
+
+stretch only: image version with frozen pretrained resnet-10 on front + wrist cams.
+
+## intervention arms
+
+shared takeover rules, **identical for B, C, R (and D)**, so only the trigger differs:
+- a takeover lasts max 15 steps then control goes back to the policy (paper warns long takeovers blow up Q estimates)
+- 5-step cooldown after a takeover ends before another can start
+- max 2 takeovers per episode
+
+note: the expert solves the whole task in ~23 steps from reset (~48 incl. a random prefix), so a 15-step takeover covers
+well over half a full solve and one that starts near the cube can finish it. if takeovers look like full solves in the pilot,
+shorten them (10) before freezing. say what we picked in the setup section.
+
+### B: rule-based "human" (HIL-SERL baseline)
+takes over if any of:
+- policy action points away from expert action (cos sim < 0) for 3 steps in a row
+- no progress toward current expert subgoal for 5 steps (progress = distance to the current phase's target drops by > 5 mm; pin the exact threshold in code)
+- cube about to leave bounds
+
+no manual decay schedule. as the policy gets better the rules fire less, so interventions drop on their own.
+
+B is an oracle: it compares against the expert's action, which a real human can't do. so B is a strong, well-timed teacher and "C matches B" is a high bar. say this in the report.
+
+### C: robot asks for help (our modification)
+each step compute an uncertainty signal from the 10 critics at the policy's action. if it's over a threshold, expert takes over.
+
+the exact trigger is **chosen from pilot logs, then frozen before any 5-seed run**. candidates:
+- absolute: `sigma_Q(s) = std_i Q_i(s, pi(s))`
+- relative: `sigma_Q(s) / (|mean_i Q_i(s, pi(s))| + eps)`. may be needed because with sparse 0/1 reward Q grows along good paths, and the absolute spread tends to grow with it, so an absolute threshold could fire *more* as the policy improves (the opposite of fading out)
+
+threshold calibration:
+- after the shared offline pretraining, compute the signal on held-out states, set tau = Xth percentile, then FREEZE it
+  - frozen on purpose. a rolling percentile would fire on x% of steps forever and never fade out
+  - careful with demo states: they are the critics' most familiar states (half of every batch), so a percentile on them may be very low and fire everywhere. compare against early policy-rollout states in the pilot
+- grace period at the start of training only if the pilot shows the signal is useless early. document whatever we pick
+- pilot check: C must not fire ~100% or ~0% of the time
+
+the pitch: the paper only uses Q-variance AFTER training to explain results. we use critic disagreement DURING training to decide when to call the human.
+
+C2 is NOT a trained arm anymore. the paper's eq. 4 (var of Q under action noise eps ~ U[-0.2, 0.2]) measures how much the action *matters* in a state ("critical states"), not how unsure the critics are.
+the paper shows it rises inside the success funnel as the policy learns, so as a trigger it would fire on good, near-goal states. it moves to analysis (fig 5), at zero run cost.
+
+### R: random-timed help
+control for H2. R seed k **copies C seed k's takeover count and takeover lengths episode by episode**: R's episode i gets the same number of takeovers, of the same lengths, as C's episode i.
+only the start step inside the episode is random (respecting cooldown and the 100-step limit).
+- this keeps the training-time profile identical (C likely front-loads help early), so a C vs R gap can only come from timing within the episode
+- C logs a per-episode takeover schedule file; R reads it
+- R_k runs after C_k finishes: `sbatch --dependency=aftercorr` on the C array
+
+### D: HG-DAgger (cut first if behind)
+BC policy (same mlp, MSE on actions) trained on demos + interventions, interventions triggered with rule B and the shared takeover rules.
+retrain BC every N episodes. same number of episodes as B.
+
+## run matrix
+
+| arm | what | seeds |
+|---|---|---|
+| A | RLPD + 5 demos, no interventions | 5 |
+| B | HIL-SERL, rule-based human | 5 |
+| C | ours, uncertainty trigger (frozen tau) | 5 |
+| R | random timing, per-episode schedule copied from C | 5 |
+| C-sweep | C at a 2nd (and 3rd if time) tau percentile | 5 each |
+| D | HG-DAgger | 5 |
+
+seeds 0-4 for everything. priority: A, B, C, R, then the tau sweep (core for H1: it gives the success vs effort curve), then D.
+
+extras, only if day 2 finishes early, in this order:
+1. 3rd tau value for the sweep (e.g. 80 / 90 / 95 pct)
+2. teacher noise sweep sigma 0.1 vs 0.3 on B and C (does RL beat a sloppy teacher?)
+3. A/B/C on arrange boxes
+
+## eval protocol
+
+- every 2.5k env steps: 50 eval episodes, deterministic (mean action, then the same gripper snap), NO interventions
+- final: 100 eps (matches paper)
+- fixed eval cube positions: generate a list of 100 (x, y) positions once with a fixed rng, save to disk, and set the cube qpos directly after each eval reset (env seeds don't control it, see gotchas)
+- separate eval env instance so eval never touches the training env / rng
+- eval cost: ~60k extra env steps per run (12 evals x 50 eps x 100 steps). count it in the job time limit
+
+## metrics
+
+- success rate (no interventions)
+- cycle time = steps to success on successful eps (paper's speed metric)
+- human effort, two measures:
+  - intervention steps: total intervention steps, number of takeovers, intervention rate over training
+  - supervised steps: steps where a human had to be watching. B (and D): every training step. C: only the steps where it asked. this is where C's real saving is
+- success per 1k intervention steps
+- per-step logs in every arm: sigma_Q, mean_Q, eq. 4 variance (16-32 MC samples), tcp pos, cube pos, is_intervention (needed for figs 4 and 5)
+
+primary endpoint (H1, "not worse, but cheaper"), fixed before any seed run:
+- non-inferiority on final 100-ep success: C is "not worse" than B if the lower bound of the 95% bootstrap CI on (C - B) is above -5 pp (5 pp margin is our default, confirm before seed runs)
+- "cheaper": C uses fewer cumulative intervention steps than B (95% CI on the difference excludes 0), and fewer supervised steps
+- with 5 seeds the CI will be wide. if it's inconclusive we say so, we don't call it "same"
+
+secondary: area under success vs cumulative intervention steps (fig 2), C vs R final success (H2).
+all reported mean +- 95% bootstrap CI over 5 seeds (rliable-style, IQM where it makes sense).
+
+## figures for the report
+
+1. success vs env steps, all arms
+2. success vs cumulative intervention steps (the main figure). tau sweep points give C's curve
+3. intervention rate over training, B vs C vs R
+4. where C asked for help: tcp y-z heatmap colored by sigma_Q (same idea as paper fig 7 funnel)
+5. which signal predicts the need for help? AUROC of three signals for predicting episode failure, computed offline from per-step logs, no extra runs:
+   - sigma_Q (critics disagree)
+   - low mean Q (robot expects to fail)
+   - eq. 4 variance (high-stakes state, the paper's measure)
+   this is our "why it worked / didn't" figure
+
+## repo layout
+
+```
+hil-serl-sim/
+  README.md
+  requirements.txt
+  configs/            # base.yaml + one small yaml per arm
+    base.yaml
+    A_no_itv.yaml
+    B_rule.yaml
+    C_uncert.yaml
+    R_random.yaml
+    D_hgdagger.yaml
+  src/
+    config.py         # yaml loading, `base:` inheritance, dotted cli overrides
+    env.py            # make_env(): gym_hil base, our own seeded cube placement, ee wrapper, gripper snap, flat obs, eval_positions()
+    expert.py         # scripted pick expert w/ noise, phase from state
+    buffers.py        # replay buffer, demo/online 50-50 sampling, terminated/truncated
+    rlpd.py           # actor, batched critic ensemble, update step, signals (sigma_Q, mean_Q, eq. 4 variance)
+    triggers.py       # rule / uncertainty / random(schedule) / none + shared takeover logic (15 steps, 5 cooldown, max 2)
+    hgdagger.py       # BC baseline
+    train.py          # main loop: rollout, intervene, update, eval, log
+    collect_demos.py
+    eval.py
+  scripts/
+    smoke_test.py     # env/gpu/render check, same on laptop and PACE
+    test_expert.py    # expert acceptance tests
+    pace_setup.sh
+    slurm_array.sbatch
+    run_all.sh
+  analysis/
+    plots.py          # all report figures from logs
+    signals_auroc.py  # fig 5
+  results/            # logs per run, gitignored except final summaries
+```
+
+logging per run:
+- episode csv (step, success, ep_len, itv_steps, n_takeovers, supervised_steps, signal stats)
+- per-step npz, chunked (for figs 4, 5)
+- C only: per-episode takeover schedule (count + lengths) for R
+- wandb optional
+
+## PACE ICE
+
+- `ssh <gtid>@login-ice.pace.gatech.edu` (GT VPN if off campus)
+- don't train on the login node. `salloc` for interactive debugging, `sbatch` array for the matrix
+- env: uv with `pyproject.toml` + `uv.lock` (python 3.10), same lockfile on laptop and PACE. `bash scripts/pace_setup.sh` then `uv sync --frozen` per session. see README
+- laptop smoke test (2026-12-04, M-series mac): all checks pass. ~190 env steps/s (50 physics substeps per step), so 30k train + ~60k eval steps ~ 8 min of sim per run. critic updates: ~730/s mps, ~260/s cpu
+- locked torch uses CUDA 13 on linux: needs driver >= 580 on the PACE node. if `nvidia-smi` shows older, pin a torch CUDA 12.x index for linux in pyproject
+- check: `module avail`, which gpu types we get, job time limits, home vs scratch quota (write logs to scratch)
+- compute: small state-based mlps are bottlenecked by per-call overhead, not flops. an H100 won't be much faster than a cpu for this.
+  measure env steps/s and updates/s on day 1, then decide: pack 4-5 runs per gpu, or use cpu nodes if the gpu queue is slow
+- array job: one task = one (arm, seed). R array uses `--dependency=aftercorr:<C_jobid>` so R_k waits for C_k
+
+`slurm_array.sbatch` rough shape, check flags against ICE docs before using:
+```
+#SBATCH -J hilserl
+#SBATCH --gres=gpu:1
+#SBATCH -t 4:00:00
+#SBATCH --array=0-4
+#SBATCH -o logs/%A_%a.out
+export MUJOCO_GL=egl
+# map SLURM_ARRAY_TASK_ID -> seed (one array per arm), call python -m src.train --config ... --seed ...
+```
+
+## schedule
+
+### day 1: env + expert + RLPD + baseline A
+- [ ] PACE conda env, confirm gym_hil runs headless on a gpu node (MUJOCO_GL=egl)
+- [x] `env.py`: own seeded cube placement, ee wrapper, gripper snap, flatten obs to 21-d, `eval_positions()` (generated from a fixed seed, no file)
+- [x] `expert.py`: phase from state. both acceptance tests pass (100% / 100%), ~23 steps from reset
+- [x] `collect_demos.py`: 20 demos (463 transitions, 20/20 tries succeeded), executed (snapped) actions
+- [x] `buffers.py` + `rlpd.py` (batched ensemble, offline pretrain, terminated/truncated) + `train.py` (no interventions yet). end-to-end dry run works
+- [ ] run the smoke test + expert test on PACE
+- [ ] measure steps/s on PACE, decide gpu packing vs cpu
+- [ ] pilot arm A, 1 seed. check gripper learns to close. decide task difficulty against the 20-70% target
+  - pilot 1 (laptop, seed 0, default spawn, 12.5k steps): eval success 0 / 0 / 0 / 20 / 55 / 85% at 0-12.5k, final 84% (50 eps),
+    cycle time ~19-22 (expert ~23). gripper learns to close fine. -> too easy, A will be near 100% by 30k
+  - pilot 2: widened spawn x [0.25, 0.55], y [-0.25, 0.25] (expert still 100% / 100%, ~27 steps), 30k steps. `configs/pilot_A_wide.yaml`
+    result: 0% until 7.5k, then 75 / 85 / 90 / 90 / 100% at 10k-20k, final 100% (50 eps), cycle time ~16 (expert ~27). still too easy.
+    learning is a sudden jump (0 -> 75% within 2.5k steps). sigma_Q fell ~0.028 -> ~0.007 as success rose (good sign for an absolute trigger)
+  - arrange boxes (fallback #2) is not usable as-is in state mode: `environment_state` is only block1's position
+    (other blocks and targets are not observed), plus a new multi-stage expert. needs obs extension work first
+  - pilot 3 result: 0% until 5k, noisy climb (15% at 10k, 0% at 15k, 40-50% at 17.5-22.5k), 65-70% at 27.5-30k, final 58% (50 eps).
+    cycle ~25-35. in the 20-70% target -> TASK FROZEN with these settings (`configs/base.yaml`). confirm with A x 5 seeds (seed variance may be big)
+  - decision (2026-12-04): skip arrange boxes. pilot 3 = wider spawn + random arm start each episode (paper does this) + 5 demos.
+    arm start box x [0.30, 0.55], y [-0.20, 0.20], z [0.08, 0.20]; the arm is driven there and settles before the episode
+    (tcp error < 0.1 mm, cube undisturbed). expert at these settings: 98% from reset (~26 steps), 99% mid-episode. `configs/pilot_A_hard.yaml`
+- [ ] end of day: launch arm A x 5 seeds overnight
+
+done when: A learns something (success climbing) and we've decided the final task setup.
+
+### day 2: interventions + full matrix
+- [ ] `triggers.py`: rule (B), uncertainty (C), random-from-schedule (R), none (A). shared takeover logic (15 steps, 5 cooldown, max 2)
+- [ ] `signals.py`: sigma_Q, mean_Q, eq. 4 variance logged per step in every arm
+- [ ] intervention transitions -> both buffers, logged with flag. supervised-steps counter
+- [ ] 1-seed sanity runs for B and C. from these logs: pick absolute vs relative signal, calibration states, tau percentile, grace period or not
+- [ ] **freeze the C trigger + primary endpoint margin before launching seeds**. write the frozen values into this file
+- [ ] eval with fixed cube positions, logging done
+- [ ] end of day: launch B, C (+ tau sweep) x 5 seeds as array jobs. R with `aftercorr` on C. D if there's time
+- [ ] `hgdagger.py` (D). cut if behind
+
+done when: everything is queued and the first seeds look sane.
+
+### day 3: analysis + report + video
+- [ ] `plots.py`: figs 1-4. `signals_auroc.py`: fig 5
+- [ ] fill results table: final success, cycle time, intervention steps, supervised steps, 95% CI, non-inferiority result
+- [ ] report (2-4 pages), outline below
+- [ ] README: install, how to reproduce each figure, seeds, compute used
+- [ ] video: record new segment, cut into the existing 12-15 min video
+- [ ] run extras if gpus are idle
+
+## report outline (2-4 pages)
+
+1. background (~0.5 pg): HIL-SERL in one paragraph, the human effort problem, related work on "when to ask for help" (Xie et al. 2022 proactive interventions, HULA 2023, INSIGHT 2025)
+2. modification (~0.75 pg): critic-disagreement trigger, frozen tau, why it's free given RLPD's ensemble, how it differs from the paper's eq. 4 (uncertainty vs criticality)
+3. setup (~0.5 pg): env, expert, arms, shared takeover rules, seeds, eval protocol, what we simplified vs paper, B is an oracle
+4. results (~1 pg): figs 2 + 5 for sure, others if space. results table
+5. discussion (~0.5 pg): did H1/H2/H3 hold, why, limitations (state obs, absolute proprio, scripted oracle human, one task, snapped gripper instead of grasp critic, sync loop), future work (VLM reward, VLA fine-tuning like pi*0.6 / EXPO-FT)
+
+## video segment (~3-4 min to add)
+
+1. what we changed and why (30s)
+2. sim setup + clip of expert taking over (45s)
+3. clip of C asking for help vs B (30s)
+4. main plot: success vs intervention steps (60s)
+5. why it worked / failed, fig 5 (45s)
+6. limitations + takeaway (30s)
+
+## cut order if we fall behind
+
+1. extras (3rd tau value, noise sweep, arrange boxes)
+2. D (HG-DAgger)
+3. tau sweep down to the single frozen tau
+4. drop to 3 seeds
+5. never cut: A, B, C, R and figs 1, 2, 5. that's the minimum project
+
+## related papers to cite / skim
+
+- HIL-SERL (Luo et al. 2024): the paper
+- RLPD (Ball et al. 2023): the algo
+- SERL (Luo et al. 2024): predecessor, has the franka sim this env comes from
+- HG-DAgger (Kelly et al. 2018): baseline D
+- When to Ask for Help (Xie et al. 2022), HULA (Singi et al. 2023): prior "ask for help" work
+- INSIGHT (2025): uncertainty-based help triggers for VLAs
+- OHP-RL (2026), Preference-Calibrated HIL-RL (2026): recent work on using interventions better
+- pi*0.6 / RECAP (Physical Intelligence 2025), EXPO-FT (2026): where this is heading (RL fine-tuning of big robot models)
+
+## decisions (2026-12-04)
+
+- [x] C trigger: chosen from pilot logs (absolute vs relative, calibration states, percentile, grace period), frozen before seed runs
+- [x] eq. 4: offline analysis only (fig 5), not a trained arm
+- [x] R: copies C's per-episode takeover counts and lengths, seed by seed, random start step only
+- [x] gripper: 3-way snap open/stay/close, executed (snapped) value stored in buffers for policy and expert
+- [x] takeovers: 15 steps max, 5-step cooldown, max 2 per episode, same for B, C, R (and D)
+- [x] H1 framed as non-inferiority ("not worse, but cheaper"). tau sweep ahead of D
+- [x] too easy -> widen spawn, then arrange boxes, then fewer demos
+- [x] ownership: one person implements first, teammates review after
+
+## open decisions
+
+- [x] final task + difficulty: wider spawn + random arm start + 5 demos (A pilot: 58% at 30k)
+- [ ] UTD 4 vs 8
+- [ ] non-inferiority margin: 5 pp default, confirm before seed runs
+- [ ] number of offline pretraining updates before online (same for all arms)
+- [ ] frozen C trigger values (fill in on day 2)
