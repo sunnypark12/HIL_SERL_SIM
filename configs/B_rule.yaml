@@ -1,0 +1,9 @@
+# arm B: HIL-SERL with a rule-based "human" (an oracle: it compares against the expert's action)
+base: base.yaml
+arm: B
+trigger:
+  type: rule
+  away_steps: 3       # cos(policy xyz, expert xyz) < 0 this many steps in a row
+  stuck_steps: 5      # no progress toward the expert's phase target over this many steps
+  progress_m: 0.005   # "progress" = distance to the phase target dropped by more than this (m)
+  bounds_margin: 0.03 # cube this far outside the spawn box (env terminates at 0.05)

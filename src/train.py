@@ -7,7 +7,8 @@ Outputs in results/<arm>/seed<k>/:
   episodes.csv         one row per training episode
   eval.csv             periodic deterministic evals (no interventions)
   steps/*.npz          per-step logs (signals, tcp/cube pos, is_itv) for figs 4-5
-  takeovers.jsonl      per-episode takeover starts + lengths (R copies C's)
+  takeovers.jsonl      per-episode takeover starts, lengths, reasons (R copies C's)
+  calibration.json     arm C only: frozen threshold and the states it was set on
   final.json           final 100-episode eval
   agent.pt             final weights
 """
@@ -25,6 +26,7 @@ import numpy as np
 import torch
 import yaml
 
+from .bc import BCAgent
 from .buffers import ReplayBuffer, sample_mixed
 from .collect_demos import collect
 from .config import load_config
@@ -73,6 +75,25 @@ class StepLog:
         self.chunk, self.rows = self.chunk + 1, []
 
 
+def calibrate_trigger(trigger, agent, env, n_eps: int) -> dict:
+    """Arm C: roll out the pretrained policy (as it acts in training, stochastic, no interventions,
+    nothing stored or learned) and freeze tau at a percentile of the trigger signal on those states."""
+    vals, succ = [], []
+    for _ in range(n_eps):
+        obs, _ = env.reset()
+        done, info = False, {"success": False}
+        while not done:
+            vals.append(trigger.value(agent.signals(obs, 0)))
+            obs, _, term, trunc, info = env.step(agent.act(obs))
+            done = term or trunc
+        succ.append(info["success"])
+    tau = trigger.calibrate(vals)
+    v = np.asarray(vals)
+    return {"tau": tau, "signal": trigger.signal, "percentile": trigger.percentile, "n_states": len(v),
+            "n_eps": n_eps, "calib_success": float(np.mean(succ)),
+            "quantiles": {q: float(np.percentile(v, q)) for q in (5, 25, 50, 75, 90, 95, 99)}}
+
+
 def seed_everything(seed: int):
     random.seed(seed)
     np.random.seed(seed)
@@ -117,10 +138,18 @@ def main():
     demo_buf.add_many(demos)
 
     A = cfg["agent"]
-    agent = RLPDAgent(OBS_DIM, ACT_DIM, A, device)
-    sample = lambda: sample_mixed(demo_buf, online_buf, A["batch"], rng, device)  # noqa: E731
+    algo = cfg.get("algo", "rlpd")
+    if algo == "rlpd":
+        agent = RLPDAgent(OBS_DIM, ACT_DIM, A, device)
+        sample = lambda: sample_mixed(demo_buf, online_buf, A["batch"], rng, device)  # noqa: E731
+    elif algo == "bc":  # arm D: HG-DAgger, trains on demos + interventions only
+        agent = BCAgent(OBS_DIM, ACT_DIM, A, device)
+        no_online = ReplayBuffer(OBS_DIM, ACT_DIM, 1)  # empty: batches come from the demo buffer only
+        sample = lambda: sample_mixed(demo_buf, no_online, A["batch"], rng, device)  # noqa: E731
+    else:
+        raise ValueError(f"unknown algo '{algo}'")
 
-    trigger = make_trigger(cfg["trigger"])
+    trigger = make_trigger(cfg, seed)
     tk = cfg["takeover"]
     manager = TakeoverManager(tk["max_len"], tk["cooldown"], tk["max_per_ep"])
     sig_cfg = cfg["signals"]
@@ -131,9 +160,19 @@ def main():
 
     # ---- offline pretraining on demos (same for every arm)
     t0 = time.time()
-    for _ in range(cfg["pretrain_updates"]):
-        agent.update(sample, utd=1)
+    if algo == "rlpd":
+        for _ in range(cfg["pretrain_updates"]):
+            agent.update(sample, utd=1)
+    else:
+        agent.update(sample, cfg["pretrain_updates"])
     print(f"pretrained {cfg['pretrain_updates']} updates in {time.time() - t0:.0f}s on {device}")
+
+    calib = None
+    if getattr(trigger, "needs_calibration", False):
+        calib_env = make_env(seed=seed + 20_000, **env_kw)
+        calib = calibrate_trigger(trigger, agent, calib_env, cfg["trigger"].get("calib_eps", 10))
+        (out / "calibration.json").write_text(json.dumps(calib, indent=2))
+        print(f"[calib] tau frozen at {calib['tau']:.5f} ({calib})")
 
     def run_eval(env_step: int, n: int):
         r = evaluate(agent, eval_env, eval_pos[:n])
@@ -150,20 +189,21 @@ def main():
     manager.reset_episode()
     trigger.reset_episode(episode)
     expert.reset()
-    ep = dict(ret=0.0, itv=0, sig=[], meanq=[], starts=[])
+    ep = dict(ret=0.0, itv=0, sig=[], meanq=[], starts=[], reasons=[])
     cum_itv, cum_supervised = 0, 0
     t_start, upd_info = time.time(), {}
 
     for env_step in range(1, total + 1):
         sig = agent.signals(obs, sig_cfg["eq4_samples"], sig_cfg["eq4_noise"])
         a_pi = agent.act(obs)
-        ctx = dict(obs=obs, t=t, episode=episode, signals=sig, policy_action=a_pi, expert=expert,
-                   can_start=manager.can_start)
+        ctx = dict(obs=obs, t=t, env_step=env_step, episode=episode, signals=sig, policy_action=a_pi,
+                   expert=expert)
         fires = manager.can_start and trigger.fires(ctx)
         in_ctrl, started = manager.step(fires)
         if started:
             expert.reset()
             ep["starts"].append(t)
+            ep["reasons"].append(trigger.reason)
         action = expert.act(obs) if in_ctrl else a_pi
 
         nxt, r, term, trunc, info = env.step(action)
@@ -182,7 +222,8 @@ def main():
         cum_itv += int(in_ctrl)
         cum_supervised += 1 if getattr(trigger, "needs_watching", False) else int(in_ctrl)
 
-        upd_info = agent.update(sample, A["utd"])
+        if algo == "rlpd":
+            upd_info = agent.update(sample, A["utd"])
         obs, t = nxt, t + 1
 
         if term or trunc:
@@ -195,7 +236,10 @@ def main():
                 "alpha": upd_info.get("alpha"), "critic_loss": upd_info.get("critic_loss"),
             })
             takeover_f.write(json.dumps({"episode": episode, "starts": ep["starts"],
-                                         "lengths": manager.lengths, "length": t}) + "\n")
+                                         "lengths": manager.lengths, "reasons": ep["reasons"],
+                                         "length": t}) + "\n")
+            if algo == "bc" and (episode + 1) % cfg["bc"]["retrain_every"] == 0:
+                upd_info = agent.update(sample, cfg["bc"]["updates"])
             step_log.end_episode()
             if episode % cfg["log"]["print_every"] == 0:
                 sps = env_step / (time.time() - t_start)
@@ -207,7 +251,7 @@ def main():
             manager.reset_episode()
             trigger.reset_episode(episode)
             expert.reset()
-            ep = dict(ret=0.0, itv=0, sig=[], meanq=[], starts=[])
+            ep = dict(ret=0.0, itv=0, sig=[], meanq=[], starts=[], reasons=[])
 
         if env_step % ev["every"] == 0:
             run_eval(env_step, ev["n_eps"])
@@ -216,7 +260,7 @@ def main():
     takeover_f.close()
     final = evaluate(agent, eval_env, eval_pos[: ev["final_n_eps"]])
     final.update(cum_itv_steps=cum_itv, cum_supervised_steps=cum_supervised, episodes=episode,
-                 wall_min=(time.time() - t_start) / 60)
+                 wall_min=(time.time() - t_start) / 60, tau=None if calib is None else calib["tau"])
     (out / "final.json").write_text(json.dumps(final, indent=2))
     torch.save(agent.state_dict(), out / "agent.pt")
     print(f"[final] {final}")

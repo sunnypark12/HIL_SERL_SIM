@@ -1,0 +1,10 @@
+# arm D: HG-DAgger. behaviour cloning on demos + interventions, interventions from the same rule as B.
+# same env-step budget, takeover rules, demos and pretraining-update count as the RL arms.
+base: B_rule.yaml
+arm: D
+algo: bc
+agent:
+  lr: 1.0e-3
+bc:
+  retrain_every: 10   # episodes between BC training rounds
+  updates: 500        # gradient steps per round (continues from the current weights)

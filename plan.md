@@ -29,7 +29,7 @@ If H1/H2 fail that's fine, we just need to explain why (see analysis section, fi
 | gripper | separate DQN grasp critic | continuous output snapped to open/stay/close | close to discrete without a 2nd critic, note as limitation |
 | demos | 20-30 | 5 | 20 made the sim task too easy for arm A (day-1 pilots) |
 | start state | random ee start pose, small object randomisation | random arm start + wider cube spawn | same idea, sized so A lands at ~60% |
-| seeds | 1 run per task | 5 seeds per arm | fixes the critique from our presentation |
+| seeds | 1 run per task | 10 seeds per arm | fixes the critique from our presentation |
 
 ## env
 
@@ -161,6 +161,9 @@ the paper shows it rises inside the success funnel as the policy learns, so as a
 ### R: random-timed help
 control for H2. R seed k **copies C seed k's takeover count and takeover lengths episode by episode**: R's episode i gets the same number of takeovers, of the same lengths, as C's episode i.
 only the start step inside the episode is random (respecting cooldown and the 100-step limit).
+- implemented: start steps are uniform inside **C's** episode length (not 100), spaced >= 20 steps (15 + cooldown 5).
+  lengths are not copied explicitly: every takeover runs 15 steps unless the episode ends first, in C and R alike.
+  if R's own episode ends before a planned start, that takeover is lost (visible in R's takeovers.jsonl vs C's)
 - this keeps the training-time profile identical (C likely front-loads help early), so a C vs R gap can only come from timing within the episode
 - C logs a per-episode takeover schedule file; R reads it
 - R_k runs after C_k finishes: `sbatch --dependency=aftercorr` on the C array
@@ -173,14 +176,14 @@ retrain BC every N episodes. same number of episodes as B.
 
 | arm | what | seeds |
 |---|---|---|
-| A | RLPD + 5 demos, no interventions | 5 |
-| B | HIL-SERL, rule-based human | 5 |
-| C | ours, uncertainty trigger (frozen tau) | 5 |
-| R | random timing, per-episode schedule copied from C | 5 |
-| C-sweep | C at a 2nd (and 3rd if time) tau percentile | 5 each |
-| D | HG-DAgger | 5 |
+| A | RLPD + 5 demos, no interventions | 10 |
+| B | HIL-SERL, rule-based human | 10 |
+| C | ours, uncertainty trigger (frozen tau) | 10 |
+| R | random timing, per-episode schedule copied from C | 10 |
+| C-sweep | C at a 2nd (and 3rd if time) tau percentile | 10 each (C_p80, C_p95) |
+| D | HG-DAgger | 10 |
 
-seeds 0-4 for everything. priority: A, B, C, R, then the tau sweep (core for H1: it gives the success vs effort curve), then D.
+seeds 0-9 for everything (raised from 5 after A x 5: seed sd 18 pp; A tops up with seeds 5-9). priority: A, B, C, R, then the tau sweep (core for H1: it gives the success vs effort curve), then D.
 
 extras, only if day 2 finishes early, in this order:
 1. 3rd tau value for the sweep (e.g. 80 / 90 / 95 pct)
@@ -211,7 +214,7 @@ primary endpoint (H1, "not worse, but cheaper"), fixed before any seed run:
 - with 5 seeds the CI will be wide. if it's inconclusive we say so, we don't call it "same"
 
 secondary: area under success vs cumulative intervention steps (fig 2), C vs R final success (H2).
-all reported mean +- 95% bootstrap CI over 5 seeds (rliable-style, IQM where it makes sense).
+all reported mean +- 95% bootstrap CI over 10 seeds (rliable-style, IQM where it makes sense).
 
 ## figures for the report
 
@@ -298,8 +301,16 @@ export MUJOCO_GL=egl
 - [x] `expert.py`: phase from state. both acceptance tests pass (100% / 100%), ~23 steps from reset
 - [x] `collect_demos.py`: 20 demos (463 transitions, 20/20 tries succeeded), executed (snapped) actions
 - [x] `buffers.py` + `rlpd.py` (batched ensemble, offline pretrain, terminated/truncated) + `train.py` (no interventions yet). end-to-end dry run works
-- [ ] run the smoke test + expert test on PACE
-- [ ] measure steps/s on PACE, decide gpu packing vs cpu
+- [x] run the smoke test + expert test on PACE (2026-12-05, H200, driver 615): all pass. expert 99% / 98% at frozen settings.
+      env ~113 steps/s on the PACE node (laptop ~190), cuda critic updates ~810/s.
+      laptop and PACE are not bit-identical (expert 98/99 vs 99/98): all reported runs come from PACE only
+- [x] arm A x 5 seeds submitted: job 7566673
+- [x] arm A x 5 done (2026-12-05, landed on RTX Pro 6000 Blackwell, ice-bw-gpu, ~23 min/seed wall).
+      final 100-ep success per seed 0-4: 44 / 79 / 73 / 57 / 91% -> mean 69%, sd 18 pp, 95% t-CI ~46-92%.
+      every seed is 0-6% until 7.5k, then climbs; most are still rising at 30k (not saturated). cycle time 30 -> 21-30 (expert ~26).
+      task difficulty confirmed: room above A for B/C to help. BUT seed variance (sd 18 pp) makes a 5 pp margin unprovable at 5 seeds
+      (it would need ~100 seeds per arm) -> see open decisions
+- [x] measure steps/s on PACE: ~23 min per 30k-step run, so 4 h walltime is far too generous (shorter -t schedules faster)
 - [ ] pilot arm A, 1 seed. check gripper learns to close. decide task difficulty against the 20-70% target
   - pilot 1 (laptop, seed 0, default spawn, 12.5k steps): eval success 0 / 0 / 0 / 20 / 55 / 85% at 0-12.5k, final 84% (50 eps),
     cycle time ~19-22 (expert ~23). gripper learns to close fine. -> too easy, A will be near 100% by 30k
@@ -318,14 +329,26 @@ export MUJOCO_GL=egl
 done when: A learns something (success climbing) and we've decided the final task setup.
 
 ### day 2: interventions + full matrix
-- [ ] `triggers.py`: rule (B), uncertainty (C), random-from-schedule (R), none (A). shared takeover logic (15 steps, 5 cooldown, max 2)
-- [ ] `signals.py`: sigma_Q, mean_Q, eq. 4 variance logged per step in every arm
-- [ ] intervention transitions -> both buffers, logged with flag. supervised-steps counter
-- [ ] 1-seed sanity runs for B and C. from these logs: pick absolute vs relative signal, calibration states, tau percentile, grace period or not
+- [x] `triggers.py`: rule (B), uncertainty (C), random-from-schedule (R), none (A). shared takeover logic (15 steps, 5 cooldown, max 2)
+      (2026-12-05) B pins: away = cos < 0 for 3 steps (xyz only, skipped when either action ~0), stuck = distance to the
+      expert's phase target drops < 5 mm over 5 steps in the same phase (target-less phases like "close" count as stuck
+      after 5 steps), bounds = cube > 3 cm outside the spawn box (env terminates at 5 cm). the reason is logged per takeover.
+      streaks restart after any skipped step (takeover / cooldown)
+- [x] signals (sigma_Q, mean_Q, eq. 4) logged per step in every arm: lives in `rlpd.py`, no separate signals.py
+- [x] intervention transitions -> both buffers, logged with flag. supervised-steps counter
+- [x] C calibration: after pretraining, 10 stochastic policy rollouts on a separate env (not stored, not learned from,
+      not counted as env steps), tau = percentile of the signal there, frozen. written to `calibration.json`
+- [x] `scripts/trigger_preview.py`: replays C's trigger offline on arm A's step logs (abs vs rel x 80/90/95 pct):
+      % of episodes where C would ask, by training step, and whether asking picks out failing episodes. no runs needed
+- [x] local smoke runs of B, C, R, D (800 steps): all run end to end, R reproduces C's per-episode counts exactly
+- [ ] run `trigger_preview` on PACE's A logs, then 1-seed pilots of B and C (abs + rel) on PACE.
+      pick absolute vs relative signal, tau percentile, grace period or not
 - [ ] **freeze the C trigger + primary endpoint margin before launching seeds**. write the frozen values into this file
 - [ ] eval with fixed cube positions, logging done
 - [ ] end of day: launch B, C (+ tau sweep) x 5 seeds as array jobs. R with `aftercorr` on C. D if there's time
-- [ ] `hgdagger.py` (D). cut if behind
+- [x] D (HG-DAgger): `src/bc.py` + `algo: bc` in train.py (no separate hgdagger.py). BC trains on the demo buffer, which
+      also gets every intervention = HG-DAgger's aggregated set. same 30k env-step budget as the other arms (not "same number
+      of episodes as B": BC episodes are shorter early, a step budget is the fairer match). retrain 500 steps every 10 episodes
 
 done when: everything is queued and the first seeds look sane.
 
@@ -388,6 +411,9 @@ done when: everything is queued and the first seeds look sane.
 
 - [x] final task + difficulty: wider spawn + random arm start + 5 demos (A pilot: 58% at 30k)
 - [ ] UTD 4 vs 8
-- [ ] non-inferiority margin: 5 pp default, confirm before seed runs
+- [ ] non-inferiority margin: 5 pp default, confirm before seed runs. A x 5 showed seed sd ~18 pp on final success, so 5 pp at
+      5 seeds can't be shown. averaging the last 3 evals (25k-30k) barely helps (sd 16.5 vs 18.5 pp): the noise is between
+      seeds, not eval noise. proposal: 10 seeds per arm (runs are ~23 min, cheap), margin 10 pp, and report honestly that
+      even then C must come out ~6 pp above B for the lower bound to clear -10 pp. B/C variance may be lower than A's (check)
 - [ ] number of offline pretraining updates before online (same for all arms)
 - [ ] frozen C trigger values (fill in on day 2)

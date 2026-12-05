@@ -1,0 +1,7 @@
+# arm R: random-timed help. seed k copies C seed k's per-episode takeover count (results/C/seed<k>/takeovers.jsonl)
+# and puts the takeovers at random steps inside that episode. run after C (sbatch aftercorr).
+base: base.yaml
+arm: R
+trigger:
+  type: random_schedule
+  source_arm: C

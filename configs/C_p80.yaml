@@ -1,0 +1,5 @@
+# tau sweep: C with a lower threshold (asks more). everything else = C_uncert.yaml
+base: C_uncert.yaml
+arm: C_p80
+trigger:
+  percentile: 80

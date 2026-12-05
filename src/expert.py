@@ -41,13 +41,12 @@ class ScriptedExpert:
     def _move(self, target, tcp):
         return np.clip(self.gain * (target - tcp) / self.ee_step, -1.0, 1.0)
 
-    def nominal(self, obs: np.ndarray, update: bool = True):
-        """Noise-free action and phase. update=False leaves the wait counter alone
-        (for callers that only want to know what the expert would do)."""
+    def _plan(self, obs: np.ndarray, cnt: int):
+        """(phase, xyz action, gripper, target xyz or None, new wait counter). Pure function of obs + cnt."""
         tcp, cube, closed = obs[IDX_TCP], obs[IDX_CUBE], obs[IDX_GRIP] > 0.5
         dxy = np.linalg.norm(cube[:2] - tcp[:2])
         dz = tcp[2] - cube[2]
-        cnt = self.close_count
+        target = None
 
         if closed:
             in_hand = dxy < IN_HAND_XY and abs(dz) < IN_HAND_Z
@@ -73,11 +72,22 @@ class ScriptedExpert:
             else:
                 phase, xyz, g = "close", np.zeros(3), GRIP_CLOSE
                 cnt = 0
+        return phase, np.array([*xyz, g], dtype=np.float32), target, cnt
 
+    def nominal(self, obs: np.ndarray, update: bool = True):
+        """Noise-free action and phase. update=False leaves the wait counter alone
+        (for callers that only want to know what the expert would do)."""
+        phase, a, _, cnt = self._plan(obs, self.close_count)
         if update:
             self.close_count = cnt
             self.phase = phase
-        return np.array([*xyz, g], dtype=np.float32), phase
+        return a, phase
+
+    def subgoal(self, obs: np.ndarray):
+        """What the expert would do right now if it took over (fresh, no wait counter):
+        (phase, nominal action, phase target xyz or None). Used by the rule trigger (arm B)."""
+        phase, a, target, _ = self._plan(obs, CLOSE_WAIT)
+        return phase, a, target
 
     def act(self, obs: np.ndarray) -> np.ndarray:
         a, _ = self.nominal(obs, update=True)
