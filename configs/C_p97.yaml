@@ -1,5 +1,5 @@
 # tau sweep: C with a higher threshold (asks less). everything else = C_uncert.yaml
 base: C_uncert.yaml
-arm: C_p95
+arm: C_p97
 trigger:
-  percentile: 95
+  percentile: 97

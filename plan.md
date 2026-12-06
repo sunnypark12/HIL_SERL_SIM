@@ -180,7 +180,7 @@ retrain BC every N episodes. same number of episodes as B.
 | B | HIL-SERL, rule-based human | 10 |
 | C | ours, uncertainty trigger (frozen tau) | 10 |
 | R | random timing, per-episode schedule copied from C | 10 |
-| C-sweep | C at a 2nd (and 3rd if time) tau percentile | 10 each (C_p80, C_p95) |
+| C-sweep | C at a 2nd (and 3rd if time) tau percentile | 10 each (C_p70, C_p97) |
 | D | HG-DAgger | 10 |
 
 seeds 0-9 for everything (raised from 5 after A x 5: seed sd 18 pp; A tops up with seeds 5-9). priority: A, B, C, R, then the tau sweep (core for H1: it gives the success vs effort curve), then D.
@@ -209,7 +209,7 @@ extras, only if day 2 finishes early, in this order:
 - per-step logs in every arm: sigma_Q, mean_Q, eq. 4 variance (16-32 MC samples), tcp pos, cube pos, is_intervention (needed for figs 4 and 5)
 
 primary endpoint (H1, "not worse, but cheaper"), fixed before any seed run:
-- non-inferiority on final 100-ep success: C is "not worse" than B if the lower bound of the 95% bootstrap CI on (C - B) is above -5 pp (5 pp margin is our default, confirm before seed runs)
+- non-inferiority on final 100-ep success: C is "not worse" than B if the lower bound of the 95% bootstrap CI on (C - B) is above -10 pp (frozen 2026-12-05; 5 pp needs ~100 seeds at the seed sd we measured)
 - "cheaper": C uses fewer cumulative intervention steps than B (95% CI on the difference excludes 0), and fewer supervised steps
 - with 5 seeds the CI will be wide. if it's inconclusive we say so, we don't call it "same"
 
@@ -341,11 +341,38 @@ done when: A learns something (success climbing) and we've decided the final tas
 - [x] `scripts/trigger_preview.py`: replays C's trigger offline on arm A's step logs (abs vs rel x 80/90/95 pct):
       % of episodes where C would ask, by training step, and whether asking picks out failing episodes. no runs needed
 - [x] local smoke runs of B, C, R, D (800 steps): all run end to end, R reproduces C's per-episode counts exactly
-- [ ] run `trigger_preview` on PACE's A logs, then 1-seed pilots of B and C (abs + rel) on PACE.
-      pick absolute vs relative signal, tau percentile, grace period or not
-- [ ] **freeze the C trigger + primary endpoint margin before launching seeds**. write the frozen values into this file
+- [x] `trigger_preview` on A x 5 (2026-12-05), tau = percentile of the first 1k online steps:
+      abs sigma_Q: OUT. % of steps above tau *rises* (p90: 6% -> 22%), C would ask in 77-94% of episodes all run long,
+        and high disagreement marks *successful* episodes (AUROC for failure 0.34 < 0.5). the spread scales with Q,
+        as feared above, and like the paper's eq. 4 it lights up good states, not risky ones
+      rel sigma_Q/|mean_Q|: does pick out failing episodes (AUROC 0.66) but fires on 60-84% of steps after 7.5k at every
+        percentile: post-pretraining Q is optimistic (trained only on successful demos), so early states set tau far too low
+      -> a percentile of early states does not work for either signal. candidates: rel with tau from a later window or a
+        fixed value picked on A's logs, plus persistence (k steps in a row, like B). decide with the C pilots
+- [x] A topped up to 10 seeds (5-9): 86 / 96 / 94 / 90 / 65%. A x 10: mean 77.5%, sd 17.5 pp
+- [x] 1-seed pilots on PACE (seed 0, 2026-12-05; A seed 0 = 44%, the worst A seed):
+      | pilot | final | eval 25k/27.5k/30k | itv steps | supervised | note |
+      |---|---|---|---|---|---|
+      | B | 74% | 70 / 80 / 86 | 12,888 (43% of steps) | 30,000 | asks in ~100% of eps until 20k, 63% at the end. reasons: away 671, stuck 198, bounds 13. median start step 9 |
+      | C abs p90 | 48% | 22 / 24 / 38 | 0 | 0 | never fired: tau 0.23 from post-pretraining rollouts vs online sigma_Q 0.015-0.03. = arm A |
+      | C rel p90 | 96% | 46 / 70 / 82 (98 at 30k) | 931 (3%) | 931 | first ask ~6k. asks in 33% of eps at 7.5k -> 2% at 30k: fades out |
+      - pretrained critics disagree ~10x more than after the first online updates, so post-pretraining calibration puts tau
+        high. for rel that acts as a built-in grace period: C only starts asking once the policy's own failures make the
+        signal climb (~6k), then asks less as help raises Q
+      - B is expensive and its eval lags its training success (100% with help, 74-86% without): the policy leans on the
+        expert. B takeovers rarely finish the task (59 of 719 episodes ended inside a takeover; C 9 of 55) -> keep 15 steps
+      - one seed: C rel vs B is a hint, not a result. the 10-seed runs decide
+      - honesty notes for the report: the abs/rel choice was made on seed 0, which is also a main seed. the decision rests on
+        "abs never fires", not on success numbers. low mean_Q alone predicts episode failure as well as rel does (A x 10
+        AUROC 0.73 vs 0.70), so fig 5 must show whether rel adds anything over the plain value estimate
+- [x] **FROZEN (2026-12-05), before any multi-seed B/C/R run**:
+      - C: signal rel = sigma_Q / (|mean_Q| + 0.05), tau = 90th pct on 10 post-pretraining stochastic rollouts, no grace
+      - tau sweep: 70th and 97th pct (`C_p70`, `C_p97`). wider than 80/95 because tau is flat between those
+        (p75 0.165, p90 0.194, p95 0.212 in the pilot) and fig 2 needs spread in effort
+      - takeovers 15 steps / cooldown 5 / max 2 (unchanged). UTD 4, 2000 pretraining updates (unchanged, what A ran with)
+      - primary endpoint: 10 seeds per arm, non-inferiority margin 10 pp on final 100-ep success (bootstrap 95% CI of C - B)
 - [ ] eval with fixed cube positions, logging done
-- [ ] end of day: launch B, C (+ tau sweep) x 5 seeds as array jobs. R with `aftercorr` on C. D if there's time
+- [ ] launch B, C, R, C_p70, C_p97, D x 10 seeds as array jobs. R with `aftercorr` on C. D if there's time
 - [x] D (HG-DAgger): `src/bc.py` + `algo: bc` in train.py (no separate hgdagger.py). BC trains on the demo buffer, which
       also gets every intervention = HG-DAgger's aggregated set. same 30k env-step budget as the other arms (not "same number
       of episodes as B": BC episodes are shorter early, a step budget is the fairer match). retrain 500 steps every 10 episodes
@@ -410,10 +437,10 @@ done when: everything is queued and the first seeds look sane.
 ## open decisions
 
 - [x] final task + difficulty: wider spawn + random arm start + 5 demos (A pilot: 58% at 30k)
-- [ ] UTD 4 vs 8
-- [ ] non-inferiority margin: 5 pp default, confirm before seed runs. A x 5 showed seed sd ~18 pp on final success, so 5 pp at
+- [x] UTD 4 (what A ran with; changing it now would mean rerunning A)
+- [x] non-inferiority margin: 10 pp, 10 seeds (frozen 2026-12-05). was 5 pp default, confirm before seed runs. A x 5 showed seed sd ~18 pp on final success, so 5 pp at
       5 seeds can't be shown. averaging the last 3 evals (25k-30k) barely helps (sd 16.5 vs 18.5 pp): the noise is between
       seeds, not eval noise. proposal: 10 seeds per arm (runs are ~23 min, cheap), margin 10 pp, and report honestly that
       even then C must come out ~6 pp above B for the lower bound to clear -10 pp. B/C variance may be lower than A's (check)
-- [ ] number of offline pretraining updates before online (same for all arms)
-- [ ] frozen C trigger values (fill in on day 2)
+- [x] number of offline pretraining updates: 2000, same for all arms (what A ran with)
+- [x] frozen C trigger values: rel, p90, post-pretraining calibration, no grace (day 2 section)

@@ -1,11 +1,11 @@
-# arm C (ours): the robot asks for help when its critics disagree.
-# PROVISIONAL until the pilot: signal + percentile get frozen in plan.md before any seed run.
+# arm C (ours): the robot asks for help when its critics disagree, relative to how much value it expects.
+# FROZEN 2026-12-05 from the seed-0 pilots (plan.md, day 2): abs sigma_Q never fired; rel did and faded out.
 base: base.yaml
 arm: C
 trigger:
   type: uncertainty
-  signal: abs         # abs: sigma_Q | rel: sigma_Q / (|mean_Q| + eps)
+  signal: rel         # sigma_Q / (|mean_Q| + eps)
   eps: 0.05
   percentile: 90      # tau = this percentile of the signal on post-pretraining policy rollouts, then frozen
   calib_eps: 10       # calibration rollouts (not trained on, not counted as env steps)
-  grace_steps: 0      # env steps before C may ask at all
+  grace_steps: 0      # none needed: with this calibration C does not fire before ~6k steps anyway

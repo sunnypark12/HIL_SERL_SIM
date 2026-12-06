@@ -2,7 +2,7 @@
 # Submit one array per arm; array task id = seed. Demos are generated inside each job.
 #   bash scripts/run_all.sh A                     # seeds 0-9
 #   SEEDS=5-9 bash scripts/run_all.sh A           # only seeds 5-9 (e.g. topping A up from 5 to 10)
-#   bash scripts/run_all.sh B C R C_p80 C_p95     # R waits for C seed by seed (aftercorr)
+#   bash scripts/run_all.sh B C R C_p70 C_p97     # R waits for C seed by seed (aftercorr)
 #   C_JOB=1234567 bash scripts/run_all.sh R       # R against a C array submitted earlier
 # Extra overrides for every job go after `--`:
 #   bash scripts/run_all.sh C -- arm=pilot_C_rel trigger.signal=rel
@@ -11,7 +11,7 @@ mkdir -p logs
 SEEDS="${SEEDS:-0-9}"
 
 declare -A CFG=([A]=configs/A_no_itv.yaml [B]=configs/B_rule.yaml [C]=configs/C_uncert.yaml
-                [C_p80]=configs/C_p80.yaml [C_p95]=configs/C_p95.yaml
+                [C_p70]=configs/C_p70.yaml [C_p97]=configs/C_p97.yaml
                 [R]=configs/R_random.yaml [D]=configs/D_hgdagger.yaml)
 ARMS=(); EXTRA=()
 while [[ $# -gt 0 ]]; do

@@ -10,8 +10,10 @@ post-pretraining calibration rollouts), then over training, per env-step bin:
 and, over the whole run, whether asking picks out episodes that end in failure:
   P(fail|ask) vs P(fail|no ask), and AUROC of the episode's max signal for predicting failure.
 
-Caveat: in arm A nobody intervenes, so this is what C would *start* doing, not a C run.
-Use it to rule out signals that fire ~always or ~never, and to see whether asking fades.
+Caveats (learned on day 2, see plan.md): (1) in arm A nobody intervenes, and help raises Q, so C asks far
+less than this predicts (pilot: 2-33% of episodes vs 45-56% predicted at the same tau). (2) tau here comes from
+the first online steps, while train.py calibrates on post-pretraining rollouts, where sigma_Q is ~10x larger.
+Use it for which signal tracks failure (AUROC), not for C's ask rate.
 """
 
 from __future__ import annotations
