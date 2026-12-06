@@ -4,6 +4,7 @@
 #   SEEDS=5-9 bash scripts/run_all.sh A           # only seeds 5-9 (e.g. topping A up from 5 to 10)
 #   bash scripts/run_all.sh B C R C_p70 C_p97     # R waits for C seed by seed (aftercorr)
 #   C_JOB=1234567 bash scripts/run_all.sh R       # R against a C array submitted earlier
+#   C_JOB=done SEEDS=3,7 bash scripts/run_all.sh R  # R seeds whose C seed already finished (no dependency)
 # Extra overrides for every job go after `--`:
 #   bash scripts/run_all.sh C -- arm=pilot_C_rel trigger.signal=rel
 set -euo pipefail
@@ -24,8 +25,8 @@ for arm in "${ARMS[@]}"; do
   [[ -n "${CFG[$arm]:-}" ]] || { echo "unknown arm $arm"; exit 1; }
   dep=()
   if [[ "$arm" == "R" ]]; then
-    [[ -n "$C_JOB" ]] || { echo "R needs C: submit C in the same call or set C_JOB=<jobid>"; exit 1; }
-    dep=(--dependency="aftercorr:${C_JOB}")
+    [[ -n "$C_JOB" ]] || { echo "R needs C: submit C in the same call, or set C_JOB=<jobid> (C_JOB=done if C's seeds finished)"; exit 1; }
+    [[ "$C_JOB" == "done" ]] || dep=(--dependency="aftercorr:${C_JOB}")
   fi
   jid=$(sbatch --parsable --array="${SEEDS}" -J "hilserl_${arm}" "${dep[@]}" \
         scripts/slurm_array.sbatch "${CFG[$arm]}" "${EXTRA[@]}")
