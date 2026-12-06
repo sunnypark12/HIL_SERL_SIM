@@ -1,0 +1,7 @@
+# control: seed k gets the same TOTAL number of takeovers as C seed k, at env steps drawn uniformly over the whole
+# run (R copies C's per-episode schedule; this does not). tests whether *when in training* C asks matters.
+base: base.yaml
+arm: R_uniform
+trigger:
+  type: uniform_schedule
+  source_arm: C

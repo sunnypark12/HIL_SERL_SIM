@@ -5,7 +5,7 @@
 #   bash scripts/status.sh B C        # only these arms
 set -uo pipefail
 cd "$(dirname "$0")/.."
-ARMS=("$@"); [[ ${#ARMS[@]} -gt 0 ]] || ARMS=(A B C R C_p70 C_p97 D)
+ARMS=("$@"); [[ ${#ARMS[@]} -gt 0 ]] || ARMS=(A B C R C_p70 C_p97 D A_demos R_uniform)
 SEEDS=$(seq 0 9)
 SUBMIT=()
 
@@ -25,7 +25,7 @@ for arm in "${ARMS[@]}"; do
   join() { local IFS=,; echo "${*:-—}"; }
   printf "%-7s %-22s %-22s %-22s\n" "$arm" "$(join ${done_l[@]+"${done_l[@]}"})" "$(join ${q_l[@]+"${q_l[@]}"})" "$(join ${miss_l[@]+"${miss_l[@]}"})"
   if [[ ${#miss_l[@]} -gt 0 ]]; then
-    pre=""; [[ $arm == R ]] && pre="C_JOB=done "
+    pre=""; [[ $arm == R || $arm == R_uniform ]] && pre="C_JOB=done "
     SUBMIT+=("  ${pre}SEEDS=$(join "${miss_l[@]}") bash scripts/run_all.sh ${arm}")
   fi
 done

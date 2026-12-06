@@ -185,6 +185,13 @@ retrain BC every N episodes. same number of episodes as B.
 
 seeds 0-9 for everything (raised from 5 after A x 5: seed sd 18 pp; A tops up with seeds 5-9). priority: A, B, C, R, then the tau sweep (core for H1: it gives the success vs effort curve), then D.
 
+proposed controls after the preliminary results (2026-12-06). implemented + smoke-tested (`configs/A_demos.yaml`, `configs/R_uniform.yaml`), to launch:
+- **A_demos** (most important): arm A with ~25 demos instead of 5 (~650 expert transitions = 126 + C's ~550 takeover steps).
+  if A_demos ~= C, the gain is "more expert data", not interactive help. a pure config change
+- **R_uniform**: same total number of takeovers as C (per seed), spread at random over *all* training episodes instead of
+  copying C's per-episode schedule. tests whether *when in training* C asks matters (R already showed within-episode timing doesn't)
+- teacher noise 0.3 on B and C (old extra #2): moves down to after these two
+
 extras, only if day 2 finishes early, in this order:
 1. 3rd tau value for the sweep (e.g. 80 / 90 / 95 pct)
 2. teacher noise sweep sigma 0.1 vs 0.3 on B and C (does RL beat a sloppy teacher?)
@@ -372,7 +379,21 @@ done when: A learns something (success climbing) and we've decided the final tas
       - takeovers 15 steps / cooldown 5 / max 2 (unchanged). UTD 4, 2000 pretraining updates (unchanged, what A ran with)
       - primary endpoint: 10 seeds per arm, non-inferiority margin 10 pp on final 100-ep success (bootstrap 95% CI of C - B)
 - [ ] eval with fixed cube positions, logging done
-- [ ] launch B, C, R, C_p70, C_p97, D x 10 seeds as array jobs. R with `aftercorr` on C. D if there's time
+- [x] launched B, C, R, C_p70 x 10 (2026-12-06). C_p97 + D waiting on the per-user submit limit (~40 jobs incl. array tasks)
+- [x] **preliminary results** (2026-12-06; A, B, C x 10 seeds, R x 7). final 100-ep success, mean (sd):
+      | arm | success | itv steps | supervised steps |
+      |---|---|---|---|
+      | A | 77.5% (17.5) | 0 | 0 |
+      | B | 87.3% (9.3) | 12,597 | 30,000 |
+      | C | 95.7% (2.0) | 556 | 556 |
+      | R (7 seeds) | 96.3% (4.3) | ~400 | ~400 |
+      - H1: C - B = +8.4 pp, bootstrap 95% CI [+3, +14] -> non-inferior (and better) with ~23x fewer intervention steps
+        and ~54x fewer supervised steps. C - A = +18 pp [+9, +29]. C's seed sd is 2 pp vs A's 17.5
+      - H2 NOT supported so far: R = C (paired 7 seeds, C - R = -1.1 pp [-4, +2]); R's mean curve is even slightly ahead.
+        timing *within* the episode does not matter here
+      - open question this raises: is the gain from *interactive* help at all, or just ~550 extra expert transitions
+        (the 5 demos are only 126 transitions, so C ~5x's the expert data)? and does *when in training* the help comes matter?
+        -> controls proposed below (A_demos, R_uniform)
 - [x] D (HG-DAgger): `src/bc.py` + `algo: bc` in train.py (no separate hgdagger.py). BC trains on the demo buffer, which
       also gets every intervention = HG-DAgger's aggregated set. same 30k env-step budget as the other arms (not "same number
       of episodes as B": BC episodes are shorter early, a step budget is the fairer match). retrain 500 steps every 10 episodes

@@ -1,0 +1,7 @@
+# control: arm A with as much expert data as C ends up with. 5 demos = 126 transitions; C adds ~550 takeover
+# transitions -> 25 demos (~650). no interventions. if this matches C, C's gain is "more expert data", not interactive help
+base: A_no_itv.yaml
+arm: A_demos
+demos:
+  n: 25
+  path: data/demos_pick_n25_s0.npz

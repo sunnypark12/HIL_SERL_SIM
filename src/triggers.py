@@ -9,6 +9,7 @@ Triggers (`trigger.type` in the config):
   rule             arm B and D: oracle "human" watching every step (plan.md, arm B)
   uncertainty      arm C: critic-ensemble disagreement above a frozen threshold
   random_schedule  arm R: C's per-episode takeover count, at random start steps
+  uniform_schedule control R_uniform: C's total takeover count, at random times over the whole run
 
 `fires(ctx)` is only called on steps where a takeover may start (policy in control, no
 cooldown, budget left). Triggers that keep streaks reset them when steps were skipped.
@@ -216,6 +217,30 @@ class RandomScheduleTrigger(Trigger):
         return ctx["t"] in self.starts
 
 
+class UniformScheduleTrigger(Trigger):
+    """Control R_uniform: as many takeovers in total as C seed k had, at env steps drawn uniformly over the
+    whole training run (so neither *which episodes* nor *where in the episode* follows C). A takeover fires at the
+    first step at or after its planned time where the shared rules allow one; late ones queue up."""
+
+    name = "uniform_schedule"
+
+    def __init__(self, schedule_path, total_env_steps: int, rng: np.random.Generator):
+        path = Path(schedule_path)
+        if not path.exists():
+            raise FileNotFoundError(f"R_uniform needs C's takeover log first: {path}")
+        with open(path) as f:
+            n = sum(len(json.loads(line)["starts"]) for line in f)
+        self.times = np.sort(rng.integers(1, total_env_steps + 1, size=n))
+        self.i = 0
+        self.reason = "uniform"
+
+    def fires(self, ctx):
+        if self.i < len(self.times) and ctx["env_step"] >= self.times[self.i]:
+            self.i += 1
+            return True
+        return False
+
+
 def make_trigger(cfg: dict, seed: int) -> Trigger:
     """cfg: the full run config."""
     tc = cfg["trigger"]
@@ -232,4 +257,7 @@ def make_trigger(cfg: dict, seed: int) -> Trigger:
         path = Path(cfg["out_root"]) / tc.get("source_arm", "C") / f"seed{seed}" / "takeovers.jsonl"
         tk = cfg["takeover"]
         return RandomScheduleTrigger(path, tk["max_len"], tk["cooldown"], np.random.default_rng(seed + 2000))
+    if kind == "uniform_schedule":
+        path = Path(cfg["out_root"]) / tc.get("source_arm", "C") / f"seed{seed}" / "takeovers.jsonl"
+        return UniformScheduleTrigger(path, cfg["total_env_steps"], np.random.default_rng(seed + 3000))
     raise ValueError(f"unknown trigger type '{kind}'")
