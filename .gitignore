@@ -27,3 +27,4 @@ scripts/record_video.py
 videos/runs/
 videos/*.log
 
+plan.md
