@@ -1,0 +1,56 @@
+task: pick_cube
+spawn_bounds:
+- - 0.25
+  - -0.25
+- - 0.55
+  - 0.25
+ee_step: 0.025
+ee_start_bounds:
+- - 0.3
+  - -0.2
+  - 0.08
+- - 0.55
+  - 0.2
+  - 0.2
+demos:
+  n: 5
+  noise: 0.1
+  seed: 0
+  path: data/demos_pick_n5_s0.npz
+expert_noise: 0.1
+agent:
+  hidden: 256
+  n_critics: 10
+  n_target_subset: 2
+  gamma: 0.97
+  lr: 0.0003
+  tau: 0.005
+  batch: 256
+  utd: 4
+  init_temp: 0.1
+  backup_entropy: false
+pretrain_updates: 2000
+total_env_steps: 30000
+buffer_capacity: 100000
+eval:
+  every: 2500
+  n_eps: 50
+  final_n_eps: 100
+  positions_seed: 10000
+takeover:
+  max_len: 15
+  cooldown: 5
+  max_per_ep: 2
+trigger:
+  type: uniform_schedule
+  source_arm: C
+signals:
+  eq4_samples: 32
+  eq4_noise: 0.2
+log:
+  steps_flush_every: 50
+  print_every: 20
+device: auto
+out_root: results
+arm: R_uniform
+seed: 0

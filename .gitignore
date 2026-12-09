@@ -5,10 +5,11 @@ __pycache__/
 .pytest_cache/
 
 # run outputs (keep final summaries by force-adding them)
-results/
+results/**/agent.pt
 logs/
 wandb/
 *.npz
+!results/**/*.npz
 
 # generated data (demos are regenerated per machine: python -m src.collect_demos)
 data/
@@ -23,4 +24,6 @@ report/
 scripts/record_video.py
 
 # video clips and the local checkpoint runs behind them (scripts/record_video.py)
-videos/
+videos/runs/
+videos/*.log
+

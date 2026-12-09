@@ -1,0 +1,10 @@
+{
+  "success_rate": 0.99,
+  "cycle_time": 17.171717171717173,
+  "n_eps": 100,
+  "cum_itv_steps": 11808,
+  "cum_supervised_steps": 30000,
+  "episodes": 732,
+  "wall_min": 20.018486138184866,
+  "tau": null
+}

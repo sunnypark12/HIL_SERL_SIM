@@ -1,0 +1,851 @@
+{"episode": 0, "starts": [5, 30], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 100}
+{"episode": 1, "starts": [3], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 2, "starts": [11, 41], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 100}
+{"episode": 3, "starts": [8, 32], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 4, "starts": [5, 37], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 100}
+{"episode": 5, "starts": [3, 36], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 100}
+{"episode": 6, "starts": [2, 24], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 7, "starts": [8, 31], "lengths": [15, 6], "reasons": ["stuck", "away"], "length": 37}
+{"episode": 8, "starts": [2, 37], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 9, "starts": [10, 33], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 10, "starts": [9, 36], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 100}
+{"episode": 11, "starts": [5, 33], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 100}
+{"episode": 12, "starts": [3, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 100}
+{"episode": 13, "starts": [10, 35], "lengths": [15, 13], "reasons": ["away", "stuck"], "length": 48}
+{"episode": 14, "starts": [27, 64], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 100}
+{"episode": 15, "starts": [6, 41], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 100}
+{"episode": 16, "starts": [11, 41], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 100}
+{"episode": 17, "starts": [2, 27], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 100}
+{"episode": 18, "starts": [2], "lengths": [15], "reasons": ["away"], "length": 24}
+{"episode": 19, "starts": [3], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 20, "starts": [6], "lengths": [15], "reasons": ["stuck"], "length": 28}
+{"episode": 21, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 22, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 23, "starts": [2], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 24, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 25, "starts": [18], "lengths": [15], "reasons": ["stuck"], "length": 42}
+{"episode": 26, "starts": [9, 34], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 56}
+{"episode": 27, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 56}
+{"episode": 28, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 29, "starts": [4, 26], "lengths": [15, 6], "reasons": ["away", "away"], "length": 32}
+{"episode": 30, "starts": [13, 35], "lengths": [15, 15], "reasons": ["stuck", "away"], "length": 100}
+{"episode": 31, "starts": [4, 26], "lengths": [15, 15], "reasons": ["away", "away"], "length": 73}
+{"episode": 32, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 33, "starts": [12, 37], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 64}
+{"episode": 34, "starts": [3, 30], "lengths": [15, 13], "reasons": ["away", "stuck"], "length": 43}
+{"episode": 35, "starts": [11, 36], "lengths": [15, 6], "reasons": ["away", "stuck"], "length": 42}
+{"episode": 36, "starts": [5, 30], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 51}
+{"episode": 37, "starts": [7, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 38, "starts": [6, 28], "lengths": [15, 6], "reasons": ["away", "away"], "length": 34}
+{"episode": 39, "starts": [7, 29], "lengths": [15, 3], "reasons": ["away", "away"], "length": 32}
+{"episode": 40, "starts": [13, 35], "lengths": [15, 6], "reasons": ["stuck", "away"], "length": 41}
+{"episode": 41, "starts": [11, 33], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 42, "starts": [4, 32], "lengths": [15, 7], "reasons": ["away", "away"], "length": 39}
+{"episode": 43, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 44, "starts": [10, 32], "lengths": [15, 12], "reasons": ["away", "away"], "length": 44}
+{"episode": 45, "starts": [7, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 100}
+{"episode": 46, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 47, "starts": [5, 33], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 100}
+{"episode": 48, "starts": [10, 37], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 49, "starts": [9, 31], "lengths": [15, 6], "reasons": ["away", "away"], "length": 37}
+{"episode": 50, "starts": [3, 32], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 51, "starts": [2, 29], "lengths": [15, 6], "reasons": ["away", "away"], "length": 35}
+{"episode": 52, "starts": [14, 49], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 75}
+{"episode": 53, "starts": [17], "lengths": [15], "reasons": ["away"], "length": 46}
+{"episode": 54, "starts": [7, 39], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 60}
+{"episode": 55, "starts": [16, 41], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 63}
+{"episode": 56, "starts": [4, 29], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 50}
+{"episode": 57, "starts": [22, 47], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 68}
+{"episode": 58, "starts": [3, 28], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 51}
+{"episode": 59, "starts": [11], "lengths": [15], "reasons": ["stuck"], "length": 34}
+{"episode": 60, "starts": [7, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 57}
+{"episode": 61, "starts": [7, 33], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 62, "starts": [2, 27], "lengths": [15, 1], "reasons": ["away", "stuck"], "length": 28}
+{"episode": 63, "starts": [9, 34], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 63}
+{"episode": 64, "starts": [10, 32], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 65, "starts": [5, 27], "lengths": [15, 15], "reasons": ["stuck", "away"], "length": 54}
+{"episode": 66, "starts": [12, 34], "lengths": [15, 15], "reasons": ["stuck", "away"], "length": 100}
+{"episode": 67, "starts": [2, 26], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 68, "starts": [6, 32], "lengths": [15, 15], "reasons": ["away", "away"], "length": 68}
+{"episode": 69, "starts": [6, 32], "lengths": [15, 6], "reasons": ["away", "away"], "length": 38}
+{"episode": 70, "starts": [14, 39], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 60}
+{"episode": 71, "starts": [4, 26], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 72, "starts": [2, 24], "lengths": [15, 15], "reasons": ["away", "away"], "length": 61}
+{"episode": 73, "starts": [6, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 100}
+{"episode": 74, "starts": [8, 37], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 75, "starts": [3], "lengths": [15], "reasons": ["away"], "length": 24}
+{"episode": 76, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 54}
+{"episode": 77, "starts": [5, 31], "lengths": [15, 11], "reasons": ["away", "bounds"], "length": 42}
+{"episode": 78, "starts": [9, 31], "lengths": [15, 15], "reasons": ["stuck", "away"], "length": 60}
+{"episode": 79, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 24}
+{"episode": 80, "starts": [21], "lengths": [5], "reasons": ["stuck"], "length": 26}
+{"episode": 81, "starts": [4, 28], "lengths": [15, 5], "reasons": ["away", "away"], "length": 33}
+{"episode": 82, "starts": [3, 28], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 49}
+{"episode": 83, "starts": [6], "lengths": [15], "reasons": ["stuck"], "length": 31}
+{"episode": 84, "starts": [7, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 57}
+{"episode": 85, "starts": [3], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 86, "starts": [4, 28], "lengths": [15, 15], "reasons": ["away", "away"], "length": 72}
+{"episode": 87, "starts": [5, 30], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 88, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 89, "starts": [11, 45], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 67}
+{"episode": 90, "starts": [3], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 91, "starts": [2], "lengths": [15], "reasons": ["away"], "length": 24}
+{"episode": 92, "starts": [8, 34], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 58}
+{"episode": 93, "starts": [4, 29], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 53}
+{"episode": 94, "starts": [8], "lengths": [15], "reasons": ["stuck"], "length": 32}
+{"episode": 95, "starts": [11, 33], "lengths": [15, 15], "reasons": ["stuck", "away"], "length": 100}
+{"episode": 96, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 97, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 98, "starts": [11, 36], "lengths": [15, 5], "reasons": ["away", "stuck"], "length": 41}
+{"episode": 99, "starts": [3, 27], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 100, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 46}
+{"episode": 101, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 102, "starts": [5, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 103, "starts": [5], "lengths": [15], "reasons": ["stuck"], "length": 29}
+{"episode": 104, "starts": [8, 33], "lengths": [15, 15], "reasons": ["away", "away"], "length": 59}
+{"episode": 105, "starts": [12, 37], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 62}
+{"episode": 106, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "away"], "length": 54}
+{"episode": 107, "starts": [8], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 108, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 109, "starts": [12, 38], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 100}
+{"episode": 110, "starts": [5], "lengths": [15], "reasons": ["stuck"], "length": 28}
+{"episode": 111, "starts": [5], "lengths": [15], "reasons": ["stuck"], "length": 32}
+{"episode": 112, "starts": [11], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 113, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 114, "starts": [3], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 115, "starts": [17], "lengths": [15], "reasons": ["stuck"], "length": 44}
+{"episode": 116, "starts": [10, 35], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 58}
+{"episode": 117, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 118, "starts": [9, 34], "lengths": [15, 6], "reasons": ["away", "stuck"], "length": 40}
+{"episode": 119, "starts": [4, 30], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 57}
+{"episode": 120, "starts": [9, 31], "lengths": [15, 15], "reasons": ["away", "away"], "length": 54}
+{"episode": 121, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 122, "starts": [5, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 52}
+{"episode": 123, "starts": [8, 33], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 63}
+{"episode": 124, "starts": [6, 33], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 56}
+{"episode": 125, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 126, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 127, "starts": [5], "lengths": [15], "reasons": ["stuck"], "length": 32}
+{"episode": 128, "starts": [9, 35], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 59}
+{"episode": 129, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 44}
+{"episode": 130, "starts": [5, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 131, "starts": [14], "lengths": [15], "reasons": ["stuck"], "length": 39}
+{"episode": 132, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 133, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 134, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 135, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 136, "starts": [11, 37], "lengths": [15, 5], "reasons": ["away", "stuck"], "length": 42}
+{"episode": 137, "starts": [9, 34], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 56}
+{"episode": 138, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 139, "starts": [5, 32], "lengths": [15, 7], "reasons": ["away", "stuck"], "length": 39}
+{"episode": 140, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 40}
+{"episode": 141, "starts": [10], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 142, "starts": [7, 29], "lengths": [15, 15], "reasons": ["away", "away"], "length": 52}
+{"episode": 143, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 144, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 54}
+{"episode": 145, "starts": [3], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 146, "starts": [2, 27], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 52}
+{"episode": 147, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 148, "starts": [8, 32], "lengths": [15, 15], "reasons": ["away", "away"], "length": 56}
+{"episode": 149, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 150, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 40}
+{"episode": 151, "starts": [15, 40], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 65}
+{"episode": 152, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 36}
+{"episode": 153, "starts": [3, 28], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 52}
+{"episode": 154, "starts": [3, 28], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 50}
+{"episode": 155, "starts": [4, 30], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 52}
+{"episode": 156, "starts": [9, 34], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 157, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 158, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 39}
+{"episode": 159, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 160, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 161, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 36}
+{"episode": 162, "starts": [7, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 163, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 164, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 165, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 166, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 167, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 168, "starts": [7, 32], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 100}
+{"episode": 169, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 38}
+{"episode": 170, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 171, "starts": [17, 42], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 65}
+{"episode": 172, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 173, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 174, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 51}
+{"episode": 175, "starts": [9, 34], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 58}
+{"episode": 176, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 177, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 178, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 179, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 22}
+{"episode": 180, "starts": [3, 25], "lengths": [15, 15], "reasons": ["away", "away"], "length": 53}
+{"episode": 181, "starts": [7, 31], "lengths": [15, 15], "reasons": ["away", "away"], "length": 68}
+{"episode": 182, "starts": [9, 38], "lengths": [15, 1], "reasons": ["away", "stuck"], "length": 39}
+{"episode": 183, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 184, "starts": [7, 29], "lengths": [15, 15], "reasons": ["away", "away"], "length": 58}
+{"episode": 185, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 186, "starts": [7, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 53}
+{"episode": 187, "starts": [7, 34], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 56}
+{"episode": 188, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 50}
+{"episode": 189, "starts": [4, 29], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 51}
+{"episode": 190, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 191, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 192, "starts": [6, 29], "lengths": [15, 15], "reasons": ["away", "away"], "length": 55}
+{"episode": 193, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 194, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 195, "starts": [4, 30], "lengths": [15, 15], "reasons": ["away", "away"], "length": 55}
+{"episode": 196, "starts": [8, 45], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 66}
+{"episode": 197, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 198, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 38}
+{"episode": 199, "starts": [5, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 200, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 201, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 202, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 203, "starts": [5], "lengths": [15], "reasons": ["stuck"], "length": 32}
+{"episode": 204, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 205, "starts": [8, 33], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 206, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 207, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 208, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 209, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 210, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 211, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "away"], "length": 55}
+{"episode": 212, "starts": [5, 30], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 213, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 214, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 215, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 216, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 217, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 218, "starts": [8, 33], "lengths": [15, 15], "reasons": ["away", "away"], "length": 55}
+{"episode": 219, "starts": [3], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 220, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 221, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 222, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 223, "starts": [7, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 53}
+{"episode": 224, "starts": [11, 35], "lengths": [15, 15], "reasons": ["away", "away"], "length": 55}
+{"episode": 225, "starts": [10, 41], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 63}
+{"episode": 226, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 227, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 228, "starts": [7], "lengths": [15], "reasons": ["stuck"], "length": 30}
+{"episode": 229, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 230, "starts": [4, 31], "lengths": [15, 15], "reasons": ["away", "away"], "length": 53}
+{"episode": 231, "starts": [7, 32], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 53}
+{"episode": 232, "starts": [3], "lengths": [15], "reasons": ["away"], "length": 24}
+{"episode": 233, "starts": [7, 34], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 56}
+{"episode": 234, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 235, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 236, "starts": [9, 33], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 237, "starts": [2], "lengths": [15], "reasons": ["away"], "length": 24}
+{"episode": 238, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 239, "starts": [8, 33], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 54}
+{"episode": 240, "starts": [12, 41], "lengths": [15, 15], "reasons": ["away", "away"], "length": 64}
+{"episode": 241, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 242, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 243, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 244, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 245, "starts": [14, 39], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 64}
+{"episode": 246, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 247, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 248, "starts": [8, 33], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 249, "starts": [10, 35], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 54}
+{"episode": 250, "starts": [13, 41], "lengths": [15, 15], "reasons": ["away", "away"], "length": 64}
+{"episode": 251, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 252, "starts": [8], "lengths": [15], "reasons": ["stuck"], "length": 30}
+{"episode": 253, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 254, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 255, "starts": [8, 33], "lengths": [15, 15], "reasons": ["away", "away"], "length": 54}
+{"episode": 256, "starts": [9, 40], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 257, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 258, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 259, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 260, "starts": [10, 43], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 68}
+{"episode": 261, "starts": [10], "lengths": [13], "reasons": ["away"], "length": 23}
+{"episode": 262, "starts": [5], "lengths": [15], "reasons": ["stuck"], "length": 28}
+{"episode": 263, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 264, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 265, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 266, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 267, "starts": [6, 31], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 52}
+{"episode": 268, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 269, "starts": [9, 34], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 270, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 271, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 272, "starts": [5, 28], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 273, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 274, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 275, "starts": [14], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 276, "starts": [6, 34], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 100}
+{"episode": 277, "starts": [17], "lengths": [15], "reasons": ["stuck"], "length": 42}
+{"episode": 278, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 279, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 280, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 281, "starts": [11], "lengths": [15], "reasons": ["stuck"], "length": 32}
+{"episode": 282, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 283, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 284, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 285, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 286, "starts": [8, 33], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 53}
+{"episode": 287, "starts": [7, 29], "lengths": [15, 15], "reasons": ["away", "away"], "length": 53}
+{"episode": 288, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 289, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 290, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 291, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 292, "starts": [7, 29], "lengths": [15, 15], "reasons": ["away", "away"], "length": 51}
+{"episode": 293, "starts": [14], "lengths": [15], "reasons": ["stuck"], "length": 37}
+{"episode": 294, "starts": [8, 33], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 295, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 296, "starts": [6, 30], "lengths": [15, 15], "reasons": ["away", "away"], "length": 52}
+{"episode": 297, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 298, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 299, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 300, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 301, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 302, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 303, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 304, "starts": [9, 34], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 55}
+{"episode": 305, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 306, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 37}
+{"episode": 307, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 308, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 309, "starts": [16], "lengths": [15], "reasons": ["stuck"], "length": 38}
+{"episode": 310, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 311, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 312, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 313, "starts": [9, 43], "lengths": [15, 15], "reasons": ["away", "away"], "length": 67}
+{"episode": 314, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 315, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 316, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 317, "starts": [11], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 318, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 319, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 320, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 321, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 34}
+{"episode": 322, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 323, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 34}
+{"episode": 324, "starts": [7], "lengths": [10], "reasons": ["away"], "length": 17}
+{"episode": 325, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 326, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 327, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 328, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 329, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 330, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 331, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 332, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 333, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 334, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 335, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 336, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 337, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 338, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 339, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 340, "starts": [9, 33], "lengths": [15, 1], "reasons": ["away", "bounds"], "length": 34}
+{"episode": 341, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 342, "starts": [11], "lengths": [15], "reasons": ["stuck"], "length": 32}
+{"episode": 343, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 344, "starts": [17], "lengths": [15], "reasons": ["stuck"], "length": 39}
+{"episode": 345, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 346, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 347, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 348, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 349, "starts": [8, 28], "lengths": [15, 1], "reasons": ["away", "bounds"], "length": 29}
+{"episode": 350, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 351, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 352, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 353, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 354, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 355, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 356, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 357, "starts": [4], "lengths": [6], "reasons": ["away"], "length": 10}
+{"episode": 358, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 36}
+{"episode": 359, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 360, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 361, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 362, "starts": [2], "lengths": [15], "reasons": ["away"], "length": 24}
+{"episode": 363, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 364, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 365, "starts": [15], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 366, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 367, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 368, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 45}
+{"episode": 369, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 370, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 371, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 372, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 373, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 374, "starts": [22], "lengths": [14], "reasons": ["away"], "length": 36}
+{"episode": 375, "starts": [], "lengths": [], "reasons": [], "length": 11}
+{"episode": 376, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 24}
+{"episode": 377, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 378, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 379, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 380, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 381, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 382, "starts": [], "lengths": [], "reasons": [], "length": 17}
+{"episode": 383, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 36}
+{"episode": 384, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 385, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 386, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 387, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 388, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 389, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 34}
+{"episode": 390, "starts": [], "lengths": [], "reasons": [], "length": 11}
+{"episode": 391, "starts": [11, 36], "lengths": [15, 5], "reasons": ["away", "stuck"], "length": 41}
+{"episode": 392, "starts": [10], "lengths": [15], "reasons": ["stuck"], "length": 31}
+{"episode": 393, "starts": [15], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 394, "starts": [16, 41], "lengths": [15, 14], "reasons": ["stuck", "stuck"], "length": 55}
+{"episode": 395, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 396, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 397, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 398, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 399, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 400, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 401, "starts": [17], "lengths": [15], "reasons": ["stuck"], "length": 38}
+{"episode": 402, "starts": [14], "lengths": [15], "reasons": ["stuck"], "length": 32}
+{"episode": 403, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 404, "starts": [12, 46], "lengths": [15, 15], "reasons": ["away", "away"], "length": 67}
+{"episode": 405, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 34}
+{"episode": 406, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 407, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 408, "starts": [11, 36], "lengths": [15, 8], "reasons": ["away", "stuck"], "length": 44}
+{"episode": 409, "starts": [14], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 410, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 411, "starts": [16], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 412, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 36}
+{"episode": 413, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 414, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 415, "starts": [14], "lengths": [15], "reasons": ["stuck"], "length": 36}
+{"episode": 416, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 417, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 418, "starts": [8], "lengths": [15], "reasons": ["stuck"], "length": 29}
+{"episode": 419, "starts": [6], "lengths": [13], "reasons": ["away"], "length": 19}
+{"episode": 420, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 421, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 422, "starts": [10, 38], "lengths": [15, 15], "reasons": ["away", "away"], "length": 61}
+{"episode": 423, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 424, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 425, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 426, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 427, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 428, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 429, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 430, "starts": [11], "lengths": [15], "reasons": ["stuck"], "length": 32}
+{"episode": 431, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 432, "starts": [18], "lengths": [15], "reasons": ["stuck"], "length": 43}
+{"episode": 433, "starts": [6, 44], "lengths": [15, 15], "reasons": ["away", "away"], "length": 66}
+{"episode": 434, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 435, "starts": [18], "lengths": [15], "reasons": ["stuck"], "length": 39}
+{"episode": 436, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 437, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 438, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 439, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 440, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 441, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 442, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 443, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 444, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 445, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 446, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 447, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 448, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 449, "starts": [10], "lengths": [15], "reasons": ["stuck"], "length": 28}
+{"episode": 450, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 451, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 452, "starts": [16], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 453, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 454, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 34}
+{"episode": 455, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 456, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 457, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 458, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 459, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 460, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 461, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 462, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 463, "starts": [20], "lengths": [15], "reasons": ["away"], "length": 38}
+{"episode": 464, "starts": [17, 43], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 64}
+{"episode": 465, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 466, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 467, "starts": [10], "lengths": [15], "reasons": ["stuck"], "length": 30}
+{"episode": 468, "starts": [16], "lengths": [15], "reasons": ["stuck"], "length": 41}
+{"episode": 469, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 470, "starts": [14, 36], "lengths": [15, 15], "reasons": ["stuck", "away"], "length": 100}
+{"episode": 471, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 472, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 473, "starts": [16], "lengths": [15], "reasons": ["stuck"], "length": 37}
+{"episode": 474, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 475, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 476, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 477, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 478, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 479, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 480, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 481, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 482, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 483, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 484, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 485, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 486, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 37}
+{"episode": 487, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 488, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 489, "starts": [18, 43], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 100}
+{"episode": 490, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 491, "starts": [20], "lengths": [15], "reasons": ["away"], "length": 40}
+{"episode": 492, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 39}
+{"episode": 493, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 494, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 495, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 496, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 497, "starts": [], "lengths": [], "reasons": [], "length": 22}
+{"episode": 498, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 499, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 500, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 501, "starts": [21], "lengths": [15], "reasons": ["stuck"], "length": 42}
+{"episode": 502, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 503, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 504, "starts": [12], "lengths": [12], "reasons": ["away"], "length": 24}
+{"episode": 505, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 38}
+{"episode": 506, "starts": [20], "lengths": [15], "reasons": ["stuck"], "length": 41}
+{"episode": 507, "starts": [22], "lengths": [15], "reasons": ["away"], "length": 42}
+{"episode": 508, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 509, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 510, "starts": [14], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 511, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 512, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 513, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 514, "starts": [25], "lengths": [15], "reasons": ["stuck"], "length": 47}
+{"episode": 515, "starts": [16], "lengths": [15], "reasons": ["away"], "length": 42}
+{"episode": 516, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 517, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 518, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 519, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 520, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 521, "starts": [25], "lengths": [15], "reasons": ["away"], "length": 44}
+{"episode": 522, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 523, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 524, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 525, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 526, "starts": [18], "lengths": [4], "reasons": ["stuck"], "length": 22}
+{"episode": 527, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 528, "starts": [], "lengths": [], "reasons": [], "length": 22}
+{"episode": 529, "starts": [16], "lengths": [15], "reasons": ["stuck"], "length": 37}
+{"episode": 530, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 531, "starts": [16], "lengths": [15], "reasons": ["stuck"], "length": 41}
+{"episode": 532, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 533, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 534, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 33}
+{"episode": 535, "starts": [19], "lengths": [15], "reasons": ["away"], "length": 39}
+{"episode": 536, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 537, "starts": [], "lengths": [], "reasons": [], "length": 25}
+{"episode": 538, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 539, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 540, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 541, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 542, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 543, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 544, "starts": [17], "lengths": [15], "reasons": ["stuck"], "length": 38}
+{"episode": 545, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 546, "starts": [], "lengths": [], "reasons": [], "length": 21}
+{"episode": 547, "starts": [4], "lengths": [15], "reasons": ["away"], "length": 24}
+{"episode": 548, "starts": [18], "lengths": [15], "reasons": ["away"], "length": 39}
+{"episode": 549, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 550, "starts": [14], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 551, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 552, "starts": [16, 44], "lengths": [15, 15], "reasons": ["away", "away"], "length": 64}
+{"episode": 553, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 554, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 555, "starts": [16], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 556, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 557, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 558, "starts": [18], "lengths": [15], "reasons": ["stuck"], "length": 39}
+{"episode": 559, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 560, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 561, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 562, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 563, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 564, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 565, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 566, "starts": [20, 48], "lengths": [15, 15], "reasons": ["stuck", "away"], "length": 69}
+{"episode": 567, "starts": [18], "lengths": [6], "reasons": ["stuck"], "length": 24}
+{"episode": 568, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 569, "starts": [6], "lengths": [13], "reasons": ["away"], "length": 19}
+{"episode": 570, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 571, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 572, "starts": [16], "lengths": [15], "reasons": ["stuck"], "length": 39}
+{"episode": 573, "starts": [18], "lengths": [7], "reasons": ["stuck"], "length": 25}
+{"episode": 574, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 575, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 576, "starts": [19], "lengths": [15], "reasons": ["away"], "length": 39}
+{"episode": 577, "starts": [17, 42], "lengths": [15, 15], "reasons": ["stuck", "away"], "length": 100}
+{"episode": 578, "starts": [8], "lengths": [15], "reasons": ["stuck"], "length": 30}
+{"episode": 579, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 580, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 581, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 582, "starts": [], "lengths": [], "reasons": [], "length": 22}
+{"episode": 583, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 584, "starts": [15], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 585, "starts": [20], "lengths": [15], "reasons": ["away"], "length": 41}
+{"episode": 586, "starts": [16], "lengths": [13], "reasons": ["away"], "length": 29}
+{"episode": 587, "starts": [18], "lengths": [15], "reasons": ["away"], "length": 39}
+{"episode": 588, "starts": [19], "lengths": [15], "reasons": ["away"], "length": 39}
+{"episode": 589, "starts": [16], "lengths": [15], "reasons": ["away"], "length": 38}
+{"episode": 590, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 591, "starts": [22], "lengths": [15], "reasons": ["away"], "length": 43}
+{"episode": 592, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 593, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 594, "starts": [14], "lengths": [14], "reasons": ["away"], "length": 28}
+{"episode": 595, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 596, "starts": [10], "lengths": [12], "reasons": ["away"], "length": 22}
+{"episode": 597, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 598, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 599, "starts": [19, 39], "lengths": [15, 1], "reasons": ["bounds", "bounds"], "length": 40}
+{"episode": 600, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 601, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 602, "starts": [], "lengths": [], "reasons": [], "length": 17}
+{"episode": 603, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 604, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 605, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 606, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 37}
+{"episode": 607, "starts": [17], "lengths": [11], "reasons": ["away"], "length": 28}
+{"episode": 608, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 36}
+{"episode": 609, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 610, "starts": [], "lengths": [], "reasons": [], "length": 17}
+{"episode": 611, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 612, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 613, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 614, "starts": [9], "lengths": [13], "reasons": ["away"], "length": 22}
+{"episode": 615, "starts": [16], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 616, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 617, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 36}
+{"episode": 618, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 619, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 620, "starts": [15, 43], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 67}
+{"episode": 621, "starts": [15], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 622, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 623, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 624, "starts": [13], "lengths": [15], "reasons": ["stuck"], "length": 34}
+{"episode": 625, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 626, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 627, "starts": [10, 32], "lengths": [15, 15], "reasons": ["away", "away"], "length": 56}
+{"episode": 628, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 629, "starts": [16], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 630, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 631, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 632, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 633, "starts": [], "lengths": [], "reasons": [], "length": 23}
+{"episode": 634, "starts": [10], "lengths": [12], "reasons": ["away"], "length": 22}
+{"episode": 635, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 636, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 637, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 638, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 639, "starts": [24], "lengths": [15], "reasons": ["stuck"], "length": 45}
+{"episode": 640, "starts": [15], "lengths": [15], "reasons": ["stuck"], "length": 36}
+{"episode": 641, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 642, "starts": [17], "lengths": [15], "reasons": ["stuck"], "length": 35}
+{"episode": 643, "starts": [15], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 644, "starts": [16], "lengths": [4], "reasons": ["stuck"], "length": 20}
+{"episode": 645, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 646, "starts": [18], "lengths": [15], "reasons": ["away"], "length": 42}
+{"episode": 647, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 648, "starts": [13, 39], "lengths": [15, 15], "reasons": ["stuck", "stuck"], "length": 100}
+{"episode": 649, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 650, "starts": [11, 33], "lengths": [15, 15], "reasons": ["away", "away"], "length": 54}
+{"episode": 651, "starts": [7], "lengths": [11], "reasons": ["away"], "length": 18}
+{"episode": 652, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 653, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 654, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 655, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 656, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 657, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 658, "starts": [22], "lengths": [5], "reasons": ["stuck"], "length": 27}
+{"episode": 659, "starts": [], "lengths": [], "reasons": [], "length": 17}
+{"episode": 660, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 661, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 662, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 663, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 664, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 665, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 666, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 667, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 668, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 23}
+{"episode": 669, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 670, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 671, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 672, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 673, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 674, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 675, "starts": [18], "lengths": [15], "reasons": ["stuck"], "length": 38}
+{"episode": 676, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 677, "starts": [], "lengths": [], "reasons": [], "length": 17}
+{"episode": 678, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 679, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 680, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 681, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 682, "starts": [], "lengths": [], "reasons": [], "length": 22}
+{"episode": 683, "starts": [25], "lengths": [15], "reasons": ["away"], "length": 47}
+{"episode": 684, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 685, "starts": [11], "lengths": [14], "reasons": ["away"], "length": 25}
+{"episode": 686, "starts": [10], "lengths": [15], "reasons": ["stuck"], "length": 29}
+{"episode": 687, "starts": [30], "lengths": [15], "reasons": ["away"], "length": 47}
+{"episode": 688, "starts": [9], "lengths": [14], "reasons": ["away"], "length": 23}
+{"episode": 689, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 690, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 691, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 692, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 693, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 694, "starts": [], "lengths": [], "reasons": [], "length": 17}
+{"episode": 695, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 696, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 697, "starts": [17], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 698, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 699, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 700, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 701, "starts": [], "lengths": [], "reasons": [], "length": 27}
+{"episode": 702, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 703, "starts": [8], "lengths": [12], "reasons": ["away"], "length": 20}
+{"episode": 704, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 705, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 706, "starts": [], "lengths": [], "reasons": [], "length": 23}
+{"episode": 707, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 708, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 709, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 710, "starts": [16], "lengths": [6], "reasons": ["stuck"], "length": 22}
+{"episode": 711, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 712, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 713, "starts": [15], "lengths": [6], "reasons": ["stuck"], "length": 21}
+{"episode": 714, "starts": [12], "lengths": [11], "reasons": ["away"], "length": 23}
+{"episode": 715, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 716, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 717, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 718, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 719, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 720, "starts": [16], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 721, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 722, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 723, "starts": [15], "lengths": [15], "reasons": ["away"], "length": 34}
+{"episode": 724, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 725, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 726, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 727, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 728, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 729, "starts": [18], "lengths": [12], "reasons": ["away"], "length": 30}
+{"episode": 730, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 731, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 732, "starts": [13], "lengths": [12], "reasons": ["away"], "length": 25}
+{"episode": 733, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 734, "starts": [], "lengths": [], "reasons": [], "length": 20}
+{"episode": 735, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 25}
+{"episode": 736, "starts": [8], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 737, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 738, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 739, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 740, "starts": [], "lengths": [], "reasons": [], "length": 28}
+{"episode": 741, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 742, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 743, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 744, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 745, "starts": [18], "lengths": [15], "reasons": ["stuck"], "length": 40}
+{"episode": 746, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 747, "starts": [10, 38], "lengths": [15, 15], "reasons": ["away", "away"], "length": 63}
+{"episode": 748, "starts": [], "lengths": [], "reasons": [], "length": 21}
+{"episode": 749, "starts": [5], "lengths": [15], "reasons": ["away"], "length": 22}
+{"episode": 750, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 751, "starts": [], "lengths": [], "reasons": [], "length": 12}
+{"episode": 752, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 753, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 754, "starts": [12], "lengths": [15], "reasons": ["stuck"], "length": 36}
+{"episode": 755, "starts": [], "lengths": [], "reasons": [], "length": 17}
+{"episode": 756, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 757, "starts": [18], "lengths": [15], "reasons": ["away"], "length": 39}
+{"episode": 758, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 759, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 760, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 761, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 762, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 763, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 764, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 765, "starts": [], "lengths": [], "reasons": [], "length": 23}
+{"episode": 766, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 767, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 768, "starts": [], "lengths": [], "reasons": [], "length": 17}
+{"episode": 769, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 770, "starts": [3], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 771, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 772, "starts": [], "lengths": [], "reasons": [], "length": 22}
+{"episode": 773, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 774, "starts": [11], "lengths": [15], "reasons": ["stuck"], "length": 39}
+{"episode": 775, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 776, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 777, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 27}
+{"episode": 778, "starts": [15], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 779, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 780, "starts": [17], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 781, "starts": [16], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 782, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 783, "starts": [], "lengths": [], "reasons": [], "length": 17}
+{"episode": 784, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 785, "starts": [17], "lengths": [15], "reasons": ["away"], "length": 37}
+{"episode": 786, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 787, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 788, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 35}
+{"episode": 789, "starts": [7], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 790, "starts": [], "lengths": [], "reasons": [], "length": 26}
+{"episode": 791, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 792, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 29}
+{"episode": 793, "starts": [18], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 794, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 795, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 796, "starts": [19], "lengths": [10], "reasons": ["away"], "length": 29}
+{"episode": 797, "starts": [], "lengths": [], "reasons": [], "length": 24}
+{"episode": 798, "starts": [14, 49], "lengths": [15, 15], "reasons": ["away", "stuck"], "length": 77}
+{"episode": 799, "starts": [], "lengths": [], "reasons": [], "length": 21}
+{"episode": 800, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 801, "starts": [11], "lengths": [15], "reasons": ["away"], "length": 32}
+{"episode": 802, "starts": [], "lengths": [], "reasons": [], "length": 19}
+{"episode": 803, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 804, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 805, "starts": [], "lengths": [], "reasons": [], "length": 20}
+{"episode": 806, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 807, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 808, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 809, "starts": [13], "lengths": [12], "reasons": ["away"], "length": 25}
+{"episode": 810, "starts": [4], "lengths": [12], "reasons": ["away"], "length": 16}
+{"episode": 811, "starts": [], "lengths": [], "reasons": [], "length": 13}
+{"episode": 812, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 813, "starts": [14, 34], "lengths": [15, 1], "reasons": ["bounds", "bounds"], "length": 35}
+{"episode": 814, "starts": [9], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 815, "starts": [], "lengths": [], "reasons": [], "length": 11}
+{"episode": 816, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 817, "starts": [], "lengths": [], "reasons": [], "length": 21}
+{"episode": 818, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 819, "starts": [], "lengths": [], "reasons": [], "length": 20}
+{"episode": 820, "starts": [], "lengths": [], "reasons": [], "length": 21}
+{"episode": 821, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 822, "starts": [13], "lengths": [15], "reasons": ["away"], "length": 36}
+{"episode": 823, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 26}
+{"episode": 824, "starts": [14], "lengths": [15], "reasons": ["away"], "length": 40}
+{"episode": 825, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 826, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 30}
+{"episode": 827, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 828, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 829, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 830, "starts": [12, 36], "lengths": [15, 15], "reasons": ["away", "away"], "length": 100}
+{"episode": 831, "starts": [], "lengths": [], "reasons": [], "length": 22}
+{"episode": 832, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 833, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 834, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 835, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 21}
+{"episode": 836, "starts": [], "lengths": [], "reasons": [], "length": 16}
+{"episode": 837, "starts": [15], "lengths": [15], "reasons": ["away"], "length": 31}
+{"episode": 838, "starts": [16], "lengths": [15], "reasons": ["stuck"], "length": 37}
+{"episode": 839, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 840, "starts": [6], "lengths": [15], "reasons": ["away"], "length": 28}
+{"episode": 841, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 842, "starts": [], "lengths": [], "reasons": [], "length": 18}
+{"episode": 843, "starts": [], "lengths": [], "reasons": [], "length": 20}
+{"episode": 844, "starts": [17], "lengths": [15], "reasons": ["away"], "length": 38}
+{"episode": 845, "starts": [], "lengths": [], "reasons": [], "length": 14}
+{"episode": 846, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 847, "starts": [12], "lengths": [15], "reasons": ["away"], "length": 33}
+{"episode": 848, "starts": [13], "lengths": [6], "reasons": ["stuck"], "length": 19}
+{"episode": 849, "starts": [], "lengths": [], "reasons": [], "length": 15}
+{"episode": 850, "starts": [10], "lengths": [15], "reasons": ["away"], "length": 30}
