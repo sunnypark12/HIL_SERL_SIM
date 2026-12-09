@@ -1,7 +1,7 @@
 # HIL_SERL_SIM
 
 HIL-SERL (RLPD + demos + interventions) in MuJoCo sim with a scripted human, plus an
-uncertainty-triggered "ask for help" variant. The plan lives in `plan.md`.
+uncertainty-triggered "ask for help" variant.
 
 ## Environment
 
@@ -28,13 +28,15 @@ After that, in each new session: `cd ~/scratch/HIL_SERL_SIM && git pull && uv sy
 
 ### Workflow
 
-laptop -> `git push` -> PACE `git pull` -> run -> `git push` (code/summaries only) -> laptop `git pull`.
+laptop -> `git push` -> PACE `git pull` -> run -> `rsync` `results/` back to the laptop.
 
 - Add dependencies **only on the laptop** with `uv add <pkg>`, commit `pyproject.toml` + `uv.lock`,
-  then `uv sync --frozen` on PACE. Never `uv add`/`uv lock` on PACE, or the two lockfiles diverge.
+  then `uv sync --frozen` on PACE. Never `uv add`/`uv lock` on PACE, or the laptop and PACE copies
+  of `uv.lock` diverge.
 - Headless rendering: `import src` sets `MUJOCO_GL=egl` on Linux (gym_hil builds a renderer even in
   state mode). If EGL fails on a node, try `export MUJOCO_GL=osmesa`.
-- `results/`, `logs/`, `*.npz` are gitignored. Force-add final summaries (`git add -f`).
+- `results/` (logs, step logs, demos) is in the repo, so the figures can be rebuilt from a fresh clone.
+  Model weights (`agent.pt`) and slurm `logs/` are not.
 
 ## Experiments
 
@@ -65,11 +67,14 @@ C_JOB=done bash scripts/run_all.sh R R_uniform        # submit once C has finish
 bash scripts/status.sh                                # done / queued / missing seeds per arm
 ```
 
+R and R_uniform can also go in the same call as C (`bash scripts/run_all.sh C R R_uniform`): each of their
+seeds then waits for the matching C seed.
 The per-user submit limit counts array tasks one by one; if a submit is refused, split it with `SEEDS=0-4` / `SEEDS=5-9`.
-Then copy `results/` back to the laptop (it is gitignored), e.g. `rsync -av <pace>:~/scratch/HIL_SERL_SIM/results/ results/`.
+Then copy `results/` back to the laptop, e.g. `rsync -av <pace>:~/scratch/HIL_SERL_SIM/results/ results/`.
 
 Each run dir holds `config.yaml`, `final.json` (final eval + effort), `eval.csv` (success every 2.5k steps),
-`episodes.csv`, `takeovers.jsonl`, `calibration.json` (C arms: tau) and `steps/` (per-step sigma_Q, mean_Q, eq. 4 variance, positions).
+`episodes.csv`, `takeovers.jsonl`, `calibration.json` (C arms: tau), `demos.npz` (the demos the run used),
+`steps/` (per-step sigma_Q, mean_Q, eq. 4 variance, positions) and `agent.pt` (final weights, not in the repo).
 
 ### Figures and table
 
@@ -81,6 +86,10 @@ uv run python -m analysis.signals_auroc   # fig 5: which signal predicts failure
 ```
 
 Each script skips arms that have no results yet. All intervals are 95% percentile bootstrap over seeds.
+
+### Videos
+
+`videos/` holds example clips: the final A, B, C and D policies, and C asking for help mid-training.
 
 ### Compute
 
