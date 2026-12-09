@@ -11,6 +11,7 @@ Outputs in results/<arm>/seed<k>/:
   calibration.json     arm C only: frozen threshold and the states it was set on
   final.json           final 100-episode eval
   agent.pt             final weights
+  checkpoints/agent_<step>.pt   only if checkpoint_every > 0 (mid-training weights, e.g. for video clips)
 """
 
 from __future__ import annotations
@@ -255,6 +256,9 @@ def main():
 
         if env_step % ev["every"] == 0:
             run_eval(env_step, ev["n_eps"])
+        if cfg.get("checkpoint_every", 0) and env_step % cfg["checkpoint_every"] == 0:
+            (out / "checkpoints").mkdir(exist_ok=True)
+            torch.save(agent.state_dict(), out / "checkpoints" / f"agent_{env_step}.pt")
 
     step_log.flush()
     takeover_f.close()

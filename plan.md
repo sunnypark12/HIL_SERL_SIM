@@ -401,11 +401,38 @@ done when: A learns something (success climbing) and we've decided the final tas
 done when: everything is queued and the first seeds look sane.
 
 ### day 3: analysis + report + video
-- [ ] `plots.py`: figs 1-4. `signals_auroc.py`: fig 5
-- [ ] fill results table: final success, cycle time, intervention steps, supervised steps, 95% CI, non-inferiority result
-- [ ] report (2-4 pages), outline below
-- [ ] README: install, how to reproduce each figure, seeds, compute used
+- [x] `analysis/plots.py` (figs 1-4), `analysis/signals_auroc.py` (fig 5), `analysis/table.py` (results table + tests) -> `figures/`.
+      all skip arms without results: rsync results/ and rerun as runs finish (2026-12-06: drafted on A, B, C, R x 7)
+      - fig 4: C asks mostly with the gripper at table height, 5-25 cm off the cube (pushing the table / missed the cube),
+        and its signal is highest there. so C asks in genuinely bad states
+      - fig 5 (arm A): absolute sigma_Q and the paper's eq. 4 are *below* 0.5 in every phase (they mark good states).
+        C's rel trigger goes 0.37 -> 0.63 -> 0.71 over training; plain low mean_Q is best in every phase (0.58 / 0.68 / 0.79).
+        honest reading: what makes C's trigger work is the |mean_Q| normalisation, i.e. "the robot expects to fail".
+        a low-mean_Q trigger arm would test whether disagreement adds anything (not run; future work or extra arm)
+      - B learns slower than A early (14% vs 21% at 15k) while getting ~45% of steps as expert control
+- [x] full results (2026-12-07; all 9 arms x 10 seeds). final success % [95% CI]:
+      A 77.5 [66, 87] | B 87.3 [82, 93] | C 95.7 [95, 97] | R 95.7 [93, 98] | D 90.4 [86, 94] |
+      C_p70 94.5 [92, 97] | C_p97 90.2 [85, 95] | A_demos 97.9 [97, 99] | R_uniform 95.3 [93, 98]
+      - R_uniform: C - R_uniform = +0.4 [-1.7, +2.9] (paired). when in training the help comes doesn't matter either
+      - H1 holds: C - B = +8.4 [+3.0, +14.1], with ~12k fewer itv steps and ~29.4k fewer watched steps
+      - H2: C - R = 0.0 [-2.3, +2.6] (paired). when C asks within an episode does not matter
+      - **A_demos beats C**: -2.2 [-3.7, -0.6], and is at 92% by 15k (C 33%). A_demos gets 498 extra expert
+        transitions before training; C gets ~556 during it. so the gain over A is the extra expert data, and handing it
+        over up front is better than spreading it as takeovers. the report must say this plainly
+      - tau sweep: p70 (688 itv) ~ p90 (556) > p97 (431, 90%): more help helps a little, no sweet spot
+      - D (HG-DAgger) is the fastest learner (84% at 5k) but plateaus at ~90%; B vs D: -3.1 [-10.0, +3.8]
+      - fig 2 now plots A_demos as a point at its 498 extra demo steps (not as a zero-effort line)
+- [x] fill results table: final success, cycle time, intervention steps, supervised steps, 95% CI, non-inferiority result
+- [x] fig 3 split into two panels (B, D | asking arms), each with its own y scale (the asking arms are < 5%)
+- [ ] report (2-4 pages), outline below. LaTeX for Overleaf: `report/main.tex` + `refs.bib` (2026-12-07; citations checked).
+      `bash report/make_overleaf_zip.sh` -> `report/overleaf.zip` to upload. TODO: author names, compile + page-length check on Overleaf
+- [x] README: arms table, how to run, how to reproduce each figure, run dir contents, compute (~30 GPU-h)
 - [ ] video: record new segment, cut into the existing 12-15 min video
+      - [x] clips (2026-12-07, `scripts/record_video.py`, in gitignored `videos/`): final policies A/B/C/D seed 0 on the
+        same 3 starts; C asking at 4k / 6k steps; C vs B side by side on the same 6k-step policy and starts.
+        the mid-training clips come from a local C seed-0 run to 10k steps with checkpoints (`videos/runs/`,
+        not part of the results: 9% success at 10k)
+      - [ ] voice-over + cut (segment outline below)
 - [ ] run extras if gpus are idle
 
 ## report outline (2-4 pages)

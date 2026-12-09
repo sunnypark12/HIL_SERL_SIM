@@ -51,5 +51,6 @@ log:
   steps_flush_every: 50    # episodes per per-step npz chunk
   print_every: 20          # episodes
 
+checkpoint_every: 0       # >0: also save agent weights every this many env steps (video only)
 device: auto
 out_root: results

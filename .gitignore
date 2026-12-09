@@ -17,3 +17,10 @@ data/
 docs/
 .claude/
 .DS_Store
+
+# kept local: report (Overleaf LaTeX) and the video tooling
+report/
+scripts/record_video.py
+
+# video clips and the local checkpoint runs behind them (scripts/record_video.py)
+videos/
